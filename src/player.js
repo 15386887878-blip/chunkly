@@ -35,7 +35,7 @@ const StoryPlayer=(()=>{
     const s=unit();
     if(!a||active!==s.id){
       pause(true);active=s.id;track=TRACKS[s.id];
-      a=new Audio('data:audio/mpeg;base64,'+track.src);
+      a=new Audio(Sounds.source(track.src));
       a.onended=()=>{
         if(loop&&a){a.currentTime=start;void play(range,true)}
         else pause();
@@ -56,6 +56,8 @@ const StoryPlayer=(()=>{
     if(!force&&a&&!a.paused&&range===n){pause();return}
     const again=range===n&&!!a;
     Media.stop();
+    const ref=TRACKS[unit().id].src,serial=run;
+    if(!Sounds.ready(ref)&&(!await Sounds.prepare(ref)||run!==serial))return;
     const src=prepare(n);
     if(force||!again||src.currentTime>=until-.08||src.currentTime<start)src.currentTime=start;
     const uid=++run;
@@ -72,8 +74,10 @@ const StoryPlayer=(()=>{
       paint();
     }catch(e){if(uid===run){pause();toast('播放未能开始，请再点一次播放。')}}
   }
-  function seek(n,fraction){
+  async function seek(n,fraction){
     if(n!==range)pause();
+    const ref=TRACKS[unit().id].src,serial=run;
+    if(!Sounds.ready(ref)&&(!await Sounds.prepare(ref)||run!==serial))return;
     const src=prepare(n);src.currentTime=start+fraction*(until-start);paint();
   }
   function speed(rate){if(a)a.playbackRate=rate}

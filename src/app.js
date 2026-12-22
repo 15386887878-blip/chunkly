@@ -75,12 +75,13 @@ function header(){
   $('#top').innerHTML=`<div class="wrap navrow">
   <button class="brand" data-act="nav" data-id="listen">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
   <nav>${navs.map(([id,icon,name])=>button('nav',icon,name,activeSkill()===id?'active':'',`data-id="${id}" ${activeSkill()===id?'aria-current="page"':''}`)).join('')}</nav>
-  <div class="tools">${ib('nav','books','语块库','data-id="library"')}${ib('nav','plan','四周计划','data-id="plan"')}${ib('guide','help','使用指南与数据备份')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
+  <div class="tools">${ib('nav','books','语块库','data-id="library"')}${ib('nav','plan','四周计划','data-id="plan"')}${ib('guide','help','使用指南与数据备份')}${button('portal-show','share','<span>安装与分享</span>','portal-trigger','aria-label="安装与分享" title="安装与分享"')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
 }
 function title(text,aside='',sub=''){
   return `<div class="page-title"><div class="title-line"><h1>${text}</h1>${sub?'<span>'+sub+'</span>':''}</div>${aside}</div>`;
 }
 function render(scroll=false){
+  Portal.warm();
   header();
   $('#main').innerHTML=`<div class="wrap">${({listen,today:home,library,talk,plan,read:reader,write:writer,retell,score:Tutor.speaker})[page]()}</div>`;
   if(scroll)window.scrollTo(0,0);Media.paint();StoryPlayer.paint();tick();
@@ -192,7 +193,7 @@ function shadow(c){
     </div>
     <div class="clip-source">${user?button('remove-audio','redo','恢复示范','link','data-key="clip-'+c.id+'"'):button('script','book','跟读文本','link')}${button('import-audio','upload','导入原声','link')}</div>
     ${recBlock('echo-'+c.id,15,'录音跟读')}
-    ${button('ai-try','target','逐词发音评分','link blue score-link','data-id="original"')}
+    ${button('ai-try','target',Edition.web?'跟读与节奏分析':'逐词发音评分','link blue score-link','data-id="original"')}
   </section>`;
 }
 function home(){
@@ -315,7 +316,8 @@ function showNotes(all=false){
 }
 function guide(){
   modal('怎么用拾句',`<div class="guide"><h3>用一个场景练听说读写</h3>
-    <p>听完先选大意，再听写三句。口语可以换词造句、给自己的跟读录音评分，或把故事讲三遍。阅读带着两个问题回原文找证据。最后写一条消息，核对、修改并存入作品集。四项可自由切换。</p>
+    <p>听完先选大意，再听写三句。口语可以换词造句、分析自己的跟读录音，或把故事讲三遍。阅读带着两个问题回原文找证据。最后写一条消息，核对、修改并存入作品集。四项可自由切换。</p>
+    ${button('portal-show','share','安装到手机或电脑 · 分享给朋友','link blue')}
     <div class="actions">${button('catalog','books','选择课程','link blue')}${button('methods','book','方法与开源来源','link blue')}${button('due-list','plan','复习安排','link blue')}</div>
     <h3>先记一整块，再找哪里能换</h3>
     <p>朋友拿起账单，你想请客。先说 <b>It's on me.</b> 然后问自己，换成饮料呢？如果是公司请晚饭呢？</p>
@@ -327,9 +329,9 @@ function guide(){
     <li>读 3 分钟。先通读，再回原文找证据。选中想用的表达就能收录。写下一句概括，写作时可以调出来。</li>
     <li>写 5 分钟。挑一个语块写进自己的消息，比较初稿和改稿，保存到作品集。隔一段时间只看中文回想，用实际难度安排复习。</li></ol>
     <p>时间按需要调整。四周计划会记录练习日，课程目录能回到之前的进度。</p>
-    <h3>本机 AI 助教</h3><p>双击项目里的「启动拾句AI.cmd」，在写作页点「AI 批改」，或在口语页选「发音评分」。短句一次只读一遍。长段录音可在限时复述和自由独白里评估。</p>
-    ${button('ai-help','target','AI 使用说明与运行状态','link blue')}
-    <h3>数据保存在本机</h3><p>请用同一浏览器、同一文件路径打开。清除站点数据或使用隐私窗口可能丢失进度。备份包含文字、收藏和进度，录音请单独下载。内置音频可离线使用，自填内容的朗读需要本机英文语音。</p>
+    <h3>${Edition.web?'随身版练习':'本机 AI 助教'}</h3><p>${Edition.web?'在写作训练中逐条核对常见用法。在口语表达中对照示范，分析自己的跟读节奏与停顿。':'双击项目里的「启动拾句AI.cmd」，在写作页点「AI 批改」，或在口语页选「发音评分」。短句一次只读一遍。长段录音可在限时复述和自由独白里评估。'}</p>
+    ${button('ai-help','target',Edition.web?'查看两种版本的功能':'AI 使用说明与运行状态','link blue')}
+    <h3>数据保存在本机</h3><p>请用同一浏览器和地址打开。清除站点数据或使用隐私窗口可能丢失进度。备份包含文字、收藏和进度，录音请单独下载。${Edition.web?'可在「安装与分享」保存离线音频。':'内置音频可离线使用。'}自填内容的朗读需要本机英文语音。</p>
     <div class="actions">${button('export','download','导出学习数据','primary')}${button('restore','upload','恢复备份','secondary')}</div>
   </div>`);
 }
@@ -565,6 +567,8 @@ document.addEventListener('click',async ev=>{
   if(act!=='record'&&act!=='close'&&Media.busy())return;
   try{
     switch(act){
+      case 'pocket-word':if(Edition.web)Pocket.chooseWord(b);break;
+      case 'pocket-phone':if(Edition.web)Pocket.chooseSound(b);break;
       case 'close':close();break;
       case 'nav':if(dlg.open)close();go(id);break;
       case 'study':{
@@ -678,10 +682,11 @@ document.addEventListener('click',async ev=>{
       }
       case 'suggest':$('.error').textContent=suggest(b.form.elements.en);break;
       case 'demo':delete b.form.dataset.reversed;Object.entries({en:"I'm looking for [a charger].",zh:'我在找[充电器]。',cue:'手机快没电了，向店员求助。',first:'a gift=一份礼物 / a notebook=一本笔记本 / a map=一张地图',second:''}).forEach(([k,v])=>b.form.elements[k].value=v);break;
-      default:if(act.startsWith('ai-'))await Tutor.action(b);else skillAction(b);
+      default:if(act.startsWith('portal-'))await Portal.action(act);else if(act.startsWith('ai-'))await Tutor.action(b);else skillAction(b);
     }
   }catch(e){fail(e)}
 });
+Portal.start();
 begin();render();
 Media.init().then(()=>{if(page==='today'&&!dlg.open&&!Media.busy()){$('.shadow').outerHTML=shadow(curr());Media.paint()}else if(page==='score'&&!dlg.open&&!Media.busy()){Tutor.refreshVoice()}else refreshRecorders()});
 setInterval(tick,250);

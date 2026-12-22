@@ -2,7 +2,7 @@
 const Media = (() => {
   let db, playing, segment, stream, rec, recTimeout, recTimer, loading=false, epoch=0, speechDone, series=false;
   const urls = new Map(), files = new Map();
-  const audioSrc = data=>'data:audio/mpeg;base64,'+data;
+  const audioSrc = Sounds.source;
   function attach(key,row){
     if(urls.has(key)) URL.revokeObjectURL(urls.get(key));
     urls.delete(key); files.delete(key);
@@ -86,8 +86,12 @@ const Media = (() => {
       paint();
     });
   }
-  function speak(line,rate,button){
-    if(VOICE.words[line])return once(audioSrc(VOICE.words[line]),rate,button);
+  async function speak(line,rate,button){
+    const ref=Object.hasOwn(VOICE.words,line)&&VOICE.words[line],token=epoch;
+    if(ref){
+      if(!Sounds.ready(ref)&&(!await Sounds.prepare(ref)||token!==epoch))return false;
+      return once(audioSrc(ref),rate,button);
+    }
     return new Promise(resolve=>{
       if(!window.speechSynthesis){toast('此浏览器没有可用的朗读服务，可导入本地原声。');return resolve(false)}
       const u=new SpeechSynthesisUtterance(line);
@@ -136,6 +140,8 @@ const Media = (() => {
     if(busy())return;
     const cancel=(segment&&playing===segment)||speakingId===c.id;
     speakingId=null;stop();if(cancel)return;
+    const ref=VOICE.clips[c.id]?.src,serial=epoch;
+    if(ref&&!urls.has('clip-'+c.id)&&!Sounds.ready(ref)&&(!await Sounds.prepare(ref)||serial!==epoch))return;
     const a=prepare(c,rate,loop);
     if(!a){
       const token=epoch;
@@ -147,10 +153,12 @@ const Media = (() => {
       }while(token===epoch&&isLoop);
       speakingId=null;paint();return;
     }
-    playing=a;paint(); 
+    playing=a;paint();
     try{await a.play()}catch{if(playing===a){toast('音频未能播放，请再试一次。');stop(true)}}
   }
-  function seek(c,rate,loop,pct){
+  async function seek(c,rate,loop,pct){
+    const ref=VOICE.clips[c.id]?.src,serial=epoch;
+    if(ref&&!urls.has('clip-'+c.id)&&!Sounds.ready(ref)&&(!await Sounds.prepare(ref)||serial!==epoch))return;
     const a=prepare(c,rate,loop);
     if(!a)return;
     const move=()=>{a.currentTime=Math.min(a.duration,Math.max(0,pct*a.duration));paint()};
@@ -168,7 +176,7 @@ const Media = (() => {
     if(Tutor.speechBusy()){toast('请等上一段录音分析完成再录制。');return}
     if(key.startsWith('pron-')&&!Tutor.validRef())return;
     stop();
-    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){toast('录音需要支持麦克风的浏览器。请用 Edge 或 Chrome 打开本地文件。');return}
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){toast('此浏览器不支持录音。请用 Safari、Edge 或 Chrome 打开拾句。');return}
     let chunks=[],began;
     const info=Tutor.recordInfo(key);
     const target=document.querySelector('#pron-ref');

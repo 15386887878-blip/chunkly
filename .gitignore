@@ -3,3 +3,12 @@
 *.log
 __pycache__/
 .DS_Store
+.env
+.env.*
+*.local
+*.pem
+*.key
+拾句备份-*.json
+拾句-*.webm
+拾句-*.m4a
+拾句-*.ogg

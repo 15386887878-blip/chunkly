@@ -1,8 +1,37 @@
 # 拾句 Chunkly
 
-**使用 AI 助教时，双击 [启动拾句AI.cmd](./启动拾句AI.cmd)**。这台 Windows 电脑的模型和运行库已安装在项目目录 `.ai`。启动器会开启仅本机可访问的服务，再用默认浏览器打开原来的 `index.html`。推荐 Edge 或 Chrome。保持文件位置和浏览器不变即可继续原来的进度。
+**[打开拾句随身版](https://15386887878-blip.github.io/chunkly/)**　|　[安装 Windows AI 版](#windows-ai)　|　[下载完整项目](https://github.com/15386887878-blip/chunkly/archive/refs/heads/main.zip)
 
-**只做普通练习时，双击 [index.html](./index.html)**。课程、插画、示范音、快速自查和复习都随网页打包，单独使用无需安装依赖。
+从 *It's on me.* 到 *Drinks are on me.*，再到 *Dinner's on the company.*。先在故事中听懂一句话，再换掉人物和事情，用同一个句型说自己的事。30 个生活故事，90 组语块，434 种换词组合。
+
+<a href="https://15386887878-blip.github.io/chunkly/"><img src="./docs/share.png" width="164" alt="手机扫码打开拾句"></a>
+
+## 手机和电脑都能用
+
+打开上方链接即可开始，无需注册。点右上角「安装与分享」可以复制链接、显示二维码、保存全部音频或迁移学习进度。二维码只包含应用地址。
+
+| 设备 | 添加到桌面或主屏幕 |
+| --- | --- |
+| iPhone / iPad | 用 Safari 打开链接，点分享，选择「添加到主屏幕」。 |
+| 安卓 | 用 Chrome 打开，点菜单中的「安装应用」或「添加到主屏幕」。 |
+| Windows / macOS | 用 Edge 或 Chrome 打开，点地址栏的安装图标或浏览器菜单中的安装选项。支持的 Mac 也可在 Safari 选择「添加到程序坞」。 |
+
+在微信等内置浏览器里看不到安装入口时，先用系统浏览器打开。界面和文字课程会在首次联网访问后自动缓存。音频按课下载，点「下载全部音频」可一次保存约 16.5 MB。看到「应用和文字课程已离线保存」并显示 30 / 30 后再断网。在存储空间不足或清除站点数据时，系统可能移除缓存。
+
+### 选择使用方式
+
+| 功能 | 随身版 · 手机和电脑 | Windows AI 版 |
+| --- | --- | --- |
+| 听说读写、换词、复习、录音、作品集 | 支持 | 支持 |
+| 写作 | 常见用法逐句检查、定位和改稿 | 本机 Qwen 批改、任务核对和再练建议 |
+| 跟读 | 节奏图、时长对比、停顿回听和 482 个词的音标口型提示 | OpenGOP 逐词逐音评分、单词回听及中文建议 |
+| 安装 | 从浏览器添加，无需额外模型 | 下载项目并安装约 3 GB 的本机资源 |
+
+随身版的规则只覆盖部分错误，节奏图测量声音强弱和停顿，不能判断发音是否准确。作文与录音在当前设备处理。电脑和手机各自保存进度，换设备时导出文字备份再恢复。不要把个人备份提交到公开仓库。
+
+**Windows AI 版**需要先按下方说明安装模型。装好后双击 [启动拾句AI.cmd](./启动拾句AI.cmd)。启动器会开启仅本机可访问的服务，再用默认浏览器打开项目根目录的 `index.html`。推荐 Edge 或 Chrome。保持文件位置和浏览器不变即可继续原来的进度。
+
+**单文件离线版**可在下载并解压项目后直接双击根目录的 [index.html](./index.html)。课程、插画、示范音、快速自查和复习都随网页打包，单独使用无需安装依赖。`docs/index.html` 是网站入口，需要通过网站访问。
 
 ## 先试一次 AI 批改和发音评分
 
@@ -27,7 +56,7 @@
 | 入口 | 可以怎么练 | 何时点亮 |
 | --- | --- | --- |
 | 听力精练 · 3 分钟 | 先不看原文，听懂发生了什么。再听写三句。可循环、拖动进度、用 0.6–1.2 倍速播放。绿色标出漏词，删除线标出多写的词。 | 答对主旨题并核对三句听写 |
-| 口语表达 · 4 分钟 | 跟读后换人、换事，把新句说出口。也可看着提示复述同一个故事，分别用 60、45、30 秒，逐轮减少提示。 | 完成一组换词造句、给自己的短句录音评分或确认三轮复述 |
+| 口语表达 · 4 分钟 | 跟读后换人、换事，把新句说出口。也可看着提示复述同一个故事，分别用 60、45、30 秒，逐轮减少提示。 | 完成一组换词造句、分析自己的短句录音或确认三轮复述 |
 | 阅读理解 · 3 分钟 | 先通读，再找出 Ben 何时补拍照片、谁会付账。每课第二题给出两处可回听的原文，答对后能看到如何从上下文得出结论。可以标出语块、选中内容收录、用一句话概括故事。 | 答对两道阅读题 |
 | 写作训练 · 5 分钟 | 给帮忙的同事写一条 25–60 词的消息。需要时展开阅读概括和「我的口语造句」，把练过的句子加到文末，改成适合这次任务的说法。初稿写好后再看提示和范文，修改并对照改动。 | 点击「保存到作品集」 |
 
@@ -83,9 +112,12 @@
 - 写作使用 [Qwen3-4B-Instruct-2507 的 Q4_K_M 量化版](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)，通过 [llama.cpp b13598](https://github.com/ggml-org/llama.cpp/releases/tag/b13598) 在本机运行。Qwen3 采用 Apache-2.0，llama.cpp 采用 [MIT 许可](ai/LICENSE-llama.cpp.txt)。
 - 发音分析使用 [OpenGOP](https://github.com/minhiungan2608/opengop) 和 [HuBERT 英语发音模型](https://huggingface.co/hoangkhaiminh/opengop-hubert-base-int8)，采用 Apache-2.0，推理使用 [ONNX Runtime](https://github.com/microsoft/onnxruntime)。开源包和模型的许可及来源保存在 `.ai/licenses/opengop` 和 `.ai/models/english`。中文练习提示按音素编写。程序对长录音分段提取声音特征再合并评分，对单句额外检查录音与英文是否大致相符。
 
-## 在另一台 Windows 电脑上安装 AI 或修复安装
+随身版的英语发音参考来自 OpenGOP 附带的 CMU 发音词典，见[词典许可](./docs/CMUDICT_LICENSE.txt)。多音词保留常见读音，具体读法需要结合语境核对。
 
-当前电脑可以直接点启动器。Git 只保存源代码、网页和安装脚本，约 3 GB 模型与运行库保存在本机 `.ai`，不纳入版本库。全新安装时先准备 64 位 Windows、可用的 Python 和充足空间。本机验证环境为 Python 3.14 x64。下列命令在项目根目录执行，安装时需要联网。已运行的服务请先从「本机 AI 说明」退出。
+<a id="windows-ai"></a>
+## 安装 Windows AI 版
+
+先[下载项目](https://github.com/15386887878-blip/chunkly/archive/refs/heads/main.zip)并解压。模型和运行库保存在本机 `.ai`，不在仓库内。请准备 64 位 Windows、Python 和足够的磁盘空间。已在 Python 3.14 x64 验证。打开解压后的项目目录，在地址栏输入 `powershell` 并按回车，执行下面两行命令。安装时需要联网。若已安装，可以直接双击「启动拾句AI.cmd」。
 
 ```powershell
 python -I -m pip install --only-binary=:all: --no-warn-script-location --target .ai/lib -r ai/requirements.txt
@@ -105,6 +137,17 @@ python -I -X utf8 tests/ai_check.py
 ```powershell
 node build.js
 node tests/check.js
+node tests/pages.js
+```
+
+`node build.js` 同时打包单文件版和 `docs/` 随身版，包含全部课程及音频包。运行 `node tools/pages-preview.js` 后可在 [本机预览](http://127.0.0.1:47981/chunkly/) 检查。GitHub Pages 发布源为 `main` 分支的 `/docs` 目录。提交时请同时包含重新打包的文件。安装了旧版的设备可在联网时关闭所有拾句窗口再打开，等待新版启用。
+
+如果更换域名或仓库名，请先更新 `web/site.json`。仅在需要重做二维码、图标或插画压缩时运行以下命令，再重新打包。词典已随项目提交，变更课程词汇后，可在安装 AI 组件的电脑上运行 `python -I tools/lexicon.py` 重新生成。
+
+```powershell
+python -I -m pip install --target .work/publish resvg-py==0.5.0 segno==1.6.6 Pillow==13.0.0
+python -I tools/web-assets.py
+node build.js
 ```
 
 语块在 src/course.txt，故事、题目、原文依据的句序号和写作任务在 src/stories.txt。故事中的 @0、@1 和 @2 引用本课三组原句。assets/voices.json 和 assets/tracks.json 分别保存短句音频和分段故事音频。更改英文原句、顺序或故事时，应在装有 Microsoft Zira 的 Windows 上重新生成音频，再打包检查。

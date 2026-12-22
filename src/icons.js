@@ -1,4 +1,7 @@
 const paths={
+  share:'<path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3" stroke-linejoin="round"/>',
+  device:'<rect x="7" y="2" width="10" height="20" rx="2.6"/><path d="M11 18.4h2"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16c-1 0-1-1-1-2V5c0-1 1-2 2-2h9c1 0 2 0 2 1"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   books:'<path d="M3 4h4v16H3zm6 0h4v16H9zm6 1 3.5-.9L22 19l-3.5.9zM3 8h4m2 8h4"/>',
   wind:'<path d="M2 10h10a3.5 3.5 0 1 0-3.5-3.5M2 14h16a3.5 3.5 0 1 0-3.5-3.5M5 18h5a2.5 2.5 0 1 1-2.5 2.5"/>',
@@ -34,7 +37,7 @@ const paths={
   upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',
   download:'<path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 116 0c0 2-3 2.5-3 4.5m0 3h.01"/>',
-  redo:'<path d="M3 5v6h6M3 11a9 9 0 118 10"/>', 
+  redo:'<path d="M3 5v6h6M3 11a9 9 0 118 10"/>',
   trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   book:'<path d="M12 6C8.5 4 5 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6.5-1-10 1zm0 0v14"/>',
