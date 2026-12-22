@@ -73,6 +73,7 @@ const Coach=(()=>{
     }
     for(const [id,u] of Object.entries(data.units)){
       if(!/^(?:[0-9]|[12][0-9])$/.test(id)||!record(u))return false;
+      if(u.ai!==undefined&&!Tutor.validFeedback(u.ai))return false;
       if(!['listen','read','write','today'].every(k=>!u[k]||typeof u[k]==='string'))return false;
       if(!['dict','attempts','answers','rounds'].every(k=>Array.isArray(u[k])&&u[k].length===3)||!u.rounds.every(v=>typeof v==='boolean'))return false;
       if(u.otherRounds!==undefined&&(!Array.isArray(u.otherRounds)||u.otherRounds.length!==3||!u.otherRounds.every(v=>typeof v==='boolean')||![0,1,2].includes(u.otherRound)))return false;

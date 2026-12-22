@@ -165,9 +165,14 @@ const Media = (() => {
   async function record(key,limit,button){
     if(rec){finish();return}
     if(loading)return;
+    if(Tutor.speechBusy()){toast('请等上一段录音分析完成再录制。');return}
+    if(key.startsWith('pron-')&&!Tutor.validRef())return;
     stop();
     if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){toast('录音需要支持麦克风的浏览器。请用 Edge 或 Chrome 打开本地文件。');return}
     let chunks=[],began;
+    const info=Tutor.recordInfo(key);
+    const target=document.querySelector('#pron-ref');
+    if(target)target.disabled=true;
     try{
       loading=true;button.disabled=true;
       stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
@@ -179,12 +184,13 @@ const Media = (() => {
         const secs=Math.round((Date.now()-began)/1000);
         clearTimeout(recTimeout);clearInterval(recTimer);
         stream.getTracks().forEach(t=>t.stop());stream=rec=null;
+        if(target)target.disabled=false;
         if(chunks.length){
           const blob=new Blob(chunks,{type:mime});
-          const ok=await store(key,{blob,seconds:secs,when:Date.now()});
+          const ok=await store(key,{blob,seconds:secs,when:Date.now(),...info});
           toast(ok?'录音已保存在这个浏览器里。':'浏览器存储不可用，请及时下载录音。');
         }else toast('没有录到声音，请检查麦克风。');
-        refreshRecorders();
+        if(page==='score')Tutor.finishRecord();else refreshRecorders();
       };
       rec.start();began=Date.now();
       button.classList.add('live');
@@ -193,7 +199,7 @@ const Media = (() => {
     }catch(e){
       stream?.getTracks().forEach(t=>t.stop());rec=stream=null;
       toast(e.name==='NotAllowedError'?'未获得麦克风权限。仍可播放示范或手动造句。':'未能录音，请检查麦克风是否可用。');
-    }finally{loading=false;button.disabled=false}
+    }finally{loading=false;button.disabled=false;if(target&&!rec)target.disabled=false}
   }
   function finish(){if(rec?.state==='recording')rec.stop()}
   function replay(key,button){
@@ -228,5 +234,12 @@ const Media = (() => {
     return {blob:new Blob([data.buffer],{type:'audio/wav'}),peaks,seconds:n/sr};
   }
   window.addEventListener('pagehide',()=>{finish();stop(true)});
-  return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim};
+  async function playSample(blob,control){
+    if(busy())return;
+    const wasPlaying=playing?.control===control;
+    stop();if(wasPlaying)return;
+    const url=URL.createObjectURL(blob);
+    try{await once(url,1,control)}finally{URL.revokeObjectURL(url)}
+  }
+  return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample};
 })();

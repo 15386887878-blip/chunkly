@@ -7,7 +7,7 @@ const modes4=[
 ];
 const no=n=>String(n+1).padStart(2,'0');
 const unit=()=>stories[day().unit];
-const activeSkill=()=>['talk','retell'].includes(page)?'today':page;
+const activeSkill=()=>['talk','retell','score'].includes(page)?'today':page;
 const focusIds=s=>s.lines.map((l,i)=>l.key?i:-1).filter(i=>i>=0);
 function createProgress(){
   return {track:0,step:0,dict:['','',''],attempts:[0,0,0],answers:[null,null,null],rounds:[false,false,false],round:0,plan:'',draft:'',revision:'',final:'',memo:'',readMs:0};
@@ -300,7 +300,7 @@ function modelsList(s,hits=[]){
 }
 function diagnostics(text){
   const s=unit(),d=Coach.check(text,s.ids.map(byId));
-  return `<div class="diagnostic"><div class="flex"><h3>修改建议</h3><small>识别到 ${d.hits.filter(Boolean).length} / 3 个目标表达</small></div>
+  return `<div class="diagnostic"><div class="flex"><h3>快速自查</h3><small>识别到 ${d.hits.filter(Boolean).length} / 3 个目标表达</small></div>
     ${modelsList(s,d.hits)}
     ${d.notes.length?`<ul>${d.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul>`:'<p>没有触发当前规则。再读一遍，读者能否看出你想让对方做什么？</p>'}
     <small>本地规则只检查部分搭配、句型线索和书写习惯，不能判断全文语法或内容是否正确。</small>
@@ -354,7 +354,8 @@ function writer(){
     ${revising?`<details class="draft-old"><summary>查看保留的初稿</summary><p lang="en">${esc(p.draft)}</p></details>`:''}
     <label class="field">${revising?'修改稿':'初稿'}<textarea id="composition" rows="6" spellcheck="true" lang="en" maxlength="3500" placeholder="Write in English…">${esc(text)}</textarea></label>
     <div class="flex post-editor"><small><b id="word-count">${Coach.words(text).length}</b> 词 · 自动保存</small>
-      ${button('analyse','check',revising?'再检查一次':'检查并开始修改','primary')}</div>
+      <div class="actions">${button('analyse','check',revising?'再次自查':'快速自查','secondary')}${button('ai-write','pen','AI 批改','primary',Tutor.writingBusy()?'disabled':'')}</div></div>
+    <div id="ai-edits" aria-live="polite">${Tutor.writePanel(p)}</div>
     ${revising?`<div id="diagnostics">${diagnostics(text)}</div>
       <details class="model-letter"><summary>看一篇参考范文</summary><p lang="en">${esc(s.example)}</p><p>和你的稿子比一比，挑一个能用到自己生活里的表达。</p></details>
       <details class="model-letter" open><summary>对照初稿看改动</summary><div id="version-change" lang="en" class="edits">${draftDiff(p)}</div></details>
@@ -376,7 +377,7 @@ function portfolio(){
 
 
 function speakingMenu(){
-  return `<div class="oral-heading"><div class="tabs">${[['today','换词跟读'],['retell','限时复述'],['talk','自由独白']].map(([k,label])=>button('nav','',label,page===k?'on':'','data-id="'+k+'"')).join('')}</div>
+  return `<div class="oral-heading"><div class="tabs">${[['today','换词跟读'],['score','发音评分'],['retell','限时复述'],['talk','自由独白']].map(([k,label])=>button('nav','',label,page===k?'on':'','data-id="'+k+'"')).join('')}</div>
     ${button('catalog','list',no(unit().id)+' · '+unit().title+ico('down',15),'link blue')}</div>`;
 }
 const durations=()=>progress().full?[240,180,120]:[60,45,30];
@@ -424,6 +425,7 @@ function updateDraft(){
   if(p.final&&$('.saved-final'))$('.saved-final').firstChild.textContent=p.revision===p.final?'已保存到本机作品集':'本次改动还未存入作品集';
 }
 function skillInput(el){
+  if(el.id==='pron-ref'){Tutor.updateCustom(el);return}
   if(el.id==='story-seek'){StoryPlayer.seek(+el.dataset.index,el.value/1000);return}
   const p=progress();
   switch(el.id){
@@ -436,6 +438,7 @@ function skillInput(el){
     case 'outline':p.plan=el.value;break;
     case 'composition':p[p.editing?'revision':'draft']=el.value;
       $('#word-count').textContent=Coach.words(el.value).length;
+      Tutor.draftChanged();
       if(p.editing){clearTimeout(draftTimer);draftTimer=setTimeout(updateDraft,250)}
       break;
     default:return;
@@ -528,6 +531,7 @@ function skillAction(b){
     }
     case 'reuse-example':addExample(j);break;
     case 'analyse':
+      if(Tutor.writingBusy()){toast('请等待本次批改完成。');break}
       if(!Coach.words(p.editing?p.revision:p.draft).length){toast('先写一两句英文。');break}
       if(!p.editing){p.editing=true;p.revision=p.draft}
       save();render();focusPart('#diagnostics');break;

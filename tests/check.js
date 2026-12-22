@@ -200,6 +200,30 @@ assert.equal(state.learn.cards['c0-0'].reps,2);
 assert.ok(steps.every(k=>skillStatus(k).count===1));
 assert.ok(plan().includes('分项进度'));
 assert.ok(!writer().includes('我的口语造句'));
+assert.ok(writer().includes('AI 批改'));
+assert.ok(Tutor.speaker().includes('用示范音试评'));
+assert.ok(Tutor.recordActions('retell-0').includes('AI 录音点评'));
+assert.equal(Tutor.wavBlob(new Int16Array(100)).size,244);
+const speech={target:"It's on me.",scores:{accuracy:85,fluency:75,prosody:70,total:78},
+  pauses:[[0,950]],notes:[],words:[{word:"It's",ipa:'ɪts',score:45,start:0,end:400,
+    phones:[{score:44,ipa:'s',pos:'词尾',cue:'交替读 ice 和 eyes。'}]}]};
+const review=Tutor.report({assessment:speech},true);
+assert.ok(['逐词回听','回听这处','停顿回听','交替读 ice 和 eyes','示范音试评'].every(txt=>review.includes(txt)));
+const aiSample={base:'I go. She go.',practice:'再写一遍',task:'<safe>',issues:[
+  {start:0,stop:4,before:'I go',after:'I went',kind:'语法',why:'昨天',accept:true},
+  {start:10,stop:12,before:'go',after:'goes',kind:'语法',why:'单数',accept:true}]};
+assert.ok(Tutor.validFeedback(aiSample));
+assert.equal(Tutor.rebuilt(aiSample),'I went. She goes.');
+assert.ok(Tutor.writePanel({ai:aiSample,editing:true,revision:Tutor.rebuilt(aiSample)}).includes('练这句发音'));
+aiSample.issues[0].accept=false;
+assert.equal(Tutor.rebuilt(aiSample),'I go. She goes.');
+assert.ok(Tutor.writePanel({ai:aiSample,editing:true,revision:Tutor.rebuilt(aiSample)}).includes('&lt;safe&gt;'));
+assert.ok(Tutor.writePanel({ai:aiSample,draft:'Changed'}).includes('正文已改动'));
+progress().ai=aiSample;
+assert.ok(validate(copy(state)));
+aiSample.issues[1].start=1;
+assert.ok(!validate(copy(state)));
+delete progress().ai;
 const spoken={en:'Drinks are on me.',zh:'饮料我请。',date:now,when:Date.now()};
 entry().made.push(spoken);entry().personal.push(copy(spoken));
 assert.equal(spokenExamples(unit()).length,1);
@@ -216,3 +240,4 @@ assert.ok(!writer().includes('我的口语造句'));
 `,context);
 console.log('Standalone syntax, 90 lesson pages, comparison and recall, search, backup validation and audio trimming passed.');
 console.log('All 30 lessons, 249 audio segments, four skill workflows, mistakes, FSRS, revisions and v1/v2 restore passed.');
+console.log('Scoring views, clips, AI edit anchoring, rejection of invalid edits, restore and undo passed.');
