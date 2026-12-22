@@ -1,0 +1,109 @@
+#社交闲聊
+社整|It's on me.|和朋友吃完饭，结账时你想主动买单。|{0} on {1}.|{0}{1}。|请什么:It's=这顿=It/Drinks are=饮料=Drinks/Dinner's=晚餐=Dinner/Coffee's=咖啡=Coffee/Lunch is=午餐=Lunch|谁买单:me=我请/us=我们请/the company=公司买单/you=你请|保留 on。单数用 is，可以缩写成 ’s。Drinks 是复数，要用 are。on 后接人称代词时，用 me、us 这样的宾格。说 on you 时要注意语气。
+社框|Do you feel like …?|周五下班，想约朋友一起放松。|Do you feel like {0}?|你想{0}吗？|想做什么:grabbing a bite=吃点东西/going for a walk=去散散步/seeing a movie=看场电影/getting some coffee=喝杯咖啡||like 后面接名词或动词的 -ing 形式。
+社短|I'll give you a bell.|刚要进电梯，约好晚点再打电话。|I'll give {0} a bell.|我回头给{0}打电话。|打给谁:you=你/her=她/him=他/them=他们||give someone a bell 是英式口语。也可以说 give someone a call。
+社整|Speaking of which, …|朋友聊起周末出游，你想起一件事。|Speaking of which, {0}?|说到这个，{0}？|接着问:did you book the tickets=你订票了吗/where are we meeting=我们在哪儿见/what time do we leave=我们几点出发/is Mia coming=米娅来吗||which 指向刚才提到的话题。说到逗号处，稍停一下。
+社搭|make plans|有人问你周末有没有安排。|I've already made plans for {0}.|我{0}已经有安排了。|时间:tonight=今晚/Saturday=周六/this weekend=这周末/tomorrow=明天||记住 make plans for，完成时里 make 变成 made。
+社框|How about …?|一群人商量去哪儿碰头，你有个提议。|How about {0} at {1}?|{1}{0}怎么样？|做什么:meeting=碰头/having lunch=吃午饭/getting coffee=喝咖啡|在哪儿:the station=在车站/my place=在我家/the mall=在商场|把建议放在 How about 后面，动作要用 -ing。
+社短|count me in|朋友在群里问谁愿意一起去。|You can count me in for {0}.|{0}算我一个。|参加什么:dinner=晚餐/the trip=这趟旅行/game night=游戏之夜/the picnic=野餐||count me in 可以单独用。要点明活动，再接 for。
+社框|Would you mind if I …?|聚会前想先征得主人的同意。|Would you mind if I {0}?|我{0}，你介意吗？|请求:brought a friend=带个朋友/came a little early=早点来/left early=提前走/took a photo=拍张照||这里的过去式让请求更委婉，仍然可以表示将来的事。
+社整|I'll take a rain check.|有人临时邀请你，今天实在抽不开身。|I'll take a rain check on {0}.|{0}我就改天再约了。|什么邀约:dinner=晚饭/that coffee=那杯咖啡/the movie=电影/drinks=喝一杯||想保留改天见面的可能时用。也可以说 Can I take a rain check?
+社搭|keep in touch|老同学要搬走，临别时嘱咐一句。|Let's keep in touch {0}.|我们{0}保持联系吧。|怎么联系:by email=用邮件/online=在网上/after graduation=毕业后/when you move=等你搬家后||keep in touch 表示一直保持联系，get in touch 表示取得联系。
+
+#情绪表达
+情框|I'm torn between …|站在饮品柜台前，两样都想点。|{0} torn between {1}.|{0}在{1}之间纠结。|谁在纠结:I'm=我/She's=她/He's=他|两个选项:coffee and milk tea=咖啡和奶茶/staying home and going to the gym=待在家里和去健身房/two job offers=两份工作邀请/the red one and the blue one=红款和蓝款|between 后可以接 A and B，也可以直接接 two job offers。并列的动作都用 -ing。
+情短|I'm a bit …|忙完一天，朋友看你有点没精神。|I'm a bit {0} today.|我今天有点{0}。|状态:tired=累/stressed=有压力/distracted=心不在焉/under the weather=不舒服||a bit 可以把语气放轻，under the weather 整体表示身体不适。
+情搭|take a break|连续学了很久，你想歇一歇。|I need to take a {0} break.|我得{0}。|怎样休息:short=稍微休息一下/five-minute=休息五分钟/coffee=歇会儿喝杯咖啡/longer=多休息一会儿||表示时长的复合形容词里，minute 用单数。
+情整|What a relief!|终于等到好消息，长舒一口气。|What a relief! {0}.|总算放心了！{0}。|好消息:We made it=我们赶上了/It's over=结束了/You're safe=你平安无事/They found it=他们找到了||这句感叹可以完整保留。下一句再说让你松一口气的事。
+情框|I can't wait to …|假期将近，最期待的事脱口而出。|I can't wait to {0}.|我等不及要{0}了。|期待什么:see you=见你/go home=回家/try it=试试它/get started=开始||to 后面接动词原形。重读 wait 和最期待的动作。
+情搭|lose patience|一件事解释好几次，有点着急了。|I'm losing patience with {0}.|我对{0}越来越没耐心了。|对象:this app=这个应用/the delays=一再的延误/myself=自己/this process=这套流程||lose patience with 后面可以接人或事。
+情短|get the hang of …|学了几次，手上开始有感觉。|I'm getting the hang of {0}.|我开始掌握{0}的窍门了。|学什么:it=这件事/driving=开车/cooking=做饭/this game=这个游戏||把 get the hang of 当作一整块，of 后接名词或 -ing。
+情框|I'm worried about …|睡前还惦记着明天的事。|I'm worried about {0}.|我担心{0}。|担心什么:the interview=这场面试/missing the train=赶不上火车/my exam=我的考试/being late=迟到||具体担心的事放在 about 后面。要说完整句子也可以用 I'm worried that …。
+情整|That made my day.|收到一条暖心消息，想让对方知道。|{0} made my day.|{0}让我开心了一整天。|开心的原因:That=那件事/Your message=你的消息/Seeing you=见到你/Your call=你打来的电话||made 是 make 的过去式。my day 作为整体保留。
+情短|be up for …|对方问要不要出门，你今天有点累。|I'm not really up for {0} tonight.|我今晚不太想{0}。|活动:going out=出门/cooking=做饭/a party=参加派对/a long walk=走太远||not really 比直接拒绝听起来更柔和。
+
+#工作学习
+职框|The thing is, …|同事想提前交付，你需要解释难处。|The thing is, {0}.|问题是，{0}。|解释原因:we need more time=我们还需要一些时间/I'm busy tonight=我今晚没空/the deadline is tomorrow=明天就截止了/we're short on staff=我们人手不够||The thing is 说完停半拍，再解释真正的困难。后面接完整句子。
+职搭|make a decision|会议讨论了很久，需要定个时间拍板。|We need to make a decision {0}.|我们得{0}做决定。|何时:today=今天/by Friday=最晚周五/soon=尽快/before lunch=午饭前||把 make a decision 连着说。by Friday 表示最晚到周五。
+职短|figure out …|电脑出故障，想告诉同事你来查原因。|I'll figure out {0}.|我会弄清楚{0}。|弄清什么:what happened=出了什么事/how it works=它是怎么运作的/what went wrong=哪里出了错/where it is=它在哪儿||间接问句里用陈述语序，例如 where it is。
+职框|It takes … to …|新人问你平常要花多长时间。|It takes {0} to {1}.|{1}要花{0}。|用多久:ten minutes=十分钟/half an hour=半小时/an hour=一小时|做什么:get to work=到公司/finish the report=写完报告/set everything up=准备好一切|时间放在 takes 后，动作放在 to 后。也可以在 takes 后加 me。
+职短|run a bit behind|开会前发现进度比预计的慢。|{0} running a bit behind {1}.|{0}{1}进度有点落后。|谁:We're=我们/I'm=我/They're=他们|时间:today=今天/this morning=今天上午/this week=这周|说自己可能迟到，也能用 I'm running a bit behind。
+职整|Rest assured, …|客户来问进度，先让对方放心。|Rest assured, {0}.|请放心，{0}。|给出保证:we're working on it=我们正在处理/I'll be there=我会到场/we'll be ready=我们会准备好/it's all taken care of=一切都安排好了||语气偏正式，适合服务和工作场合。
+职短|put off …|日程冲突，需要给同事改时间。|Let's put off {0} until {1}.|我们把{0}推迟到{1}吧。|推迟什么:the meeting=会议/the call=电话会议/the launch=发布|推到何时:Friday=周五/next week=下周/tomorrow=明天|听 put off 的连读。宾语是代词时，要说 put it off。
+职搭|meet the deadline|项目进入最后一天，团队在确认进度。|{0} meet the deadline.|{0}按时完成。|能否:We can=我们能/I can=我能/We might not=我们可能无法/They'll=他们会||meet the deadline 是赶在截止时间前完成的常用搭配。
+职短|get the ball rolling|主持会议时大家都在等你开场。|Let's get the ball rolling with {0}.|我们先从{0}开始吧。|第一项:a quick update=简单说下近况/introductions=自我介绍/a question=一个问题/a short demo=简短的演示||get the ball rolling 表示让事情开始推进。
+职框|Could you walk me through …?|第一次接手任务，想请人逐步演示。|Could you walk me through {0}?|可以带我过一遍{0}吗？|讲解什么:the process=流程/your plan=你的计划/the numbers=这些数据/the first step=第一步||walk someone through something 一步步带人了解一件事。
+
+
+#分享经历
+日短|end up doing …|朋友问你昨天最后去了哪里。|We ended up {0}.|结果我们{0}。|最后怎样:staying home=待在家里了/taking a taxi=打了辆车/ordering pizza=点了披萨/working late=加班到很晚||end up 后接动作时，用 -ing。过去的经历用 ended。
+日搭|take the bus to work|聊到早高峰，你说起平时怎么通勤。|I take {0} to {1}.|我坐{0}去{1}。|交通方式:the bus=公交车/the train=火车/the subway=地铁|目的地:work=上班/school=上学/the airport=机场|交通工具前通常有 the。to work 和 to school 不加 the。
+日整|You won't believe …|一见到朋友就忍不住要讲个意外。|You won't believe {0}.|你肯定想不到{0}。|意外:what happened=发生了什么事/who I saw=我见到了谁/what I found=我发现了什么/where I ended up=我最后去了哪儿||把后面要揭晓的事放在 believe 后，保持陈述语序。
+日搭|heavy rain|出门没带伞，回家时全身湿透。|We got caught in {0}.|我们碰上了{0}。|天气:heavy rain=大雨/a storm=暴风雨/a downpour=倾盆大雨/heavy snow=大雪||雨大常说 heavy rain。got caught in 带有没躲开的意思。
+日框|It all started when …|讲故事时，朋友追问起因。|It all started when {0}.|一切始于{0}。|故事起点:I moved here=我搬到这里时/we met=我们相遇时/I lost my phone=我把手机弄丢时/I got a new job=我找到新工作时||when 后用完整的事情，讲过去的事时注意过去式。
+日短|run into …|在街角偶遇熟人，回家说起这事。|I ran into {0} {1}.|我{1}碰见了{0}。|遇见谁:a friend=一位朋友/my teacher=老师/an old classmate=一位老同学|在哪里:at the station=在车站/on the bus=在公交车上/at the mall=在商场|这里 ran into 表示偶遇。注意 run 的过去式是 ran。
+日整|Long story short, …|对方赶时间，你决定直接说结果。|Long story short, {0}.|长话短说，{0}。|结果:we missed the ferry=我们没赶上渡轮/I got the job=我得到那份工作了/we got lost=我们迷路了/it worked out=事情解决了||先一口气说完 Long story short，再落到结果。
+日框|Looking back, …|翻到旧照片，回头看当初的选择。|Looking back, {0} was a good idea.|现在回头看，{0}是个好主意。|当初的决定:moving here=搬到这儿/taking a break=休息一阵/going alone=独自前往/asking for help=开口求助||用 -ing 短语作主语，后接单数 was。
+日搭|miss the train|没赶上车，打电话告诉朋友。|I missed {0} this morning.|我今天早上错过了{0}。|没赶上什么:my train=火车/the bus=公交车/my flight=航班/the ferry=渡轮||没赶上车或飞机用 miss。过去发生的事用 missed。
+日短|for the first time|发了一张照片，介绍第一次体验。|I tried {0} for the first time.|我第一次尝试了{0}。|新体验:surfing=冲浪/hot pot=火锅/skiing=滑雪/yoga=瑜伽||for the first time 作时间状语，放在体验后面。
+
+#互动反应
+社整|That sounds …|朋友提出周末计划，你先接一句。|That sounds {0}.|听起来{0}。|感觉:great=很棒/like fun=很有趣/amazing=太棒了/a bit risky=有点冒险||sounds 后可接形容词。名词前通常补 like。
+社框|Now that you mention it, …|别人提醒了一句，你突然想起来。|Now that you mention it, {0}.|你这么一说，{0}。|想起什么:I do remember=我还真想起来了/I've seen him before=我以前见过他/you're right=你说得对/I'm hungry too=我也饿了||在 do remember 中把 do 读重，强调确实想起来了。
+社短|make sense|同事补充了背景，前因后果终于通了。|{0} makes sense now.|现在{0}就说得通了。|什么说得通:That=这件事/It=这点/Your plan=你的计划/Everything=一切||主语是单数时用 makes。想问别人是否听懂可以说 Does that make sense?
+情整|I'm glad …|朋友报平安，你回复一句。|I'm glad {0}.|{0}，我很高兴。|好消息:you made it=你赶上了/you called=你打电话来了/it went well=一切顺利/you're feeling better=你感觉好些了||glad 后可省略 that，直接接完整句子。
+社搭|good point|讨论时对方指出了你漏掉的一点。|That's a good point about {0}.|你说的{0}这一点很有道理。|哪一点:the price=价格/timing=时机/safety=安全/the budget=预算||Good point 也可以独立回应。补充具体内容时用 about。
+社短|get back to …|收到一条需要查证才能回答的消息。|I'll get back to {0} {1}.|我{1}再答复{0}。|回复谁:you=你/her=她/them=他们|什么时候:tomorrow=明天/after lunch=午饭后/this afternoon=今天下午|get back to someone 在这里表示稍后答复。
+情框|I didn't realize …|听到新的细节，发现自己之前误会了。|I didn't realize {0}.|我之前没意识到{0}。|新信息:it was so late=时间这么晚了/you were busy=你很忙/it cost that much=它要那么多钱/you knew her=你认识她||用过去式说明自己当时并不知情。
+社整|No worries.|有人为小事道歉，你想让气氛轻松点。|No worries. {0}.|没事的。{0}。|再补一句:Take your time=慢慢来/It happens=这种事难免/We're good=咱们没事/I'm early anyway=反正我也来早了||先用 No worries 接住对方的歉意，再按情境补一句。
+社短|be kidding|朋友说了个惊人的消息，你想确认。|Are you {0}?|你{0}吗？|反应:kidding=在开玩笑/serious=是认真的/sure=确定/for real=说真的||在熟人之间可以用 Are you for real? 注意语气，以免听起来像质疑。
+情搭|a big deal|朋友为一个小错误反复道歉。|It's {0} a big deal.|这{0}什么大事。|程度:not=不是/really not=真不是/hardly=算不上/not really=不算||重读 really 可以加强安慰的语气。
+
+#个人观点
+日短|in the long run|和朋友讨论一种新习惯是否值得坚持。|In the long run, it'll {0}.|从长远看，这会{0}。|影响:save time=省时间/help us=帮到我们/pay off=带来回报/save money=省钱||in the long run 整体表示从长远看。it'll 是 it will。
+社框|If you ask me, …|大家各有想法，你也想说说自己的意见。|If you ask me, {0}.|要我说，{0}。|意见:it's worth it=这很值得/we should wait=我们应该等等/it's too expensive=这太贵了/it's a great idea=这个主意很棒||这是引出个人看法的说法，对方不一定真的问了你。
+日搭|get your money's worth|买了年票，算一算多去几次就值了。|{0} money's worth.|{0}。|谁觉得值:I got my=我花得值/We got our=我们花得值/You'll get your=你的钱会花得值/They got their=他们花得值||物主限定词跟着人称变。把 get your money's worth 整体记住。
+情框|I'd rather …|别人问周末有什么偏好，你想清静一点。|I'd rather {0}.|我宁愿{0}。|偏好:stay home=待在家里/walk=走路/wait a bit=等一会儿/go tomorrow=明天去||I'd rather 后面直接接动词原形。
+社整|It depends on …|朋友让你马上决定，但还有个条件。|It depends on {0}.|这得看{0}。|取决于什么:the weather=天气/the price=价格/your schedule=你的时间安排/how I feel=我的状态||on 后既能跟名词，也能跟 how 引导的从句。
+职搭|weigh the pros and cons|要做一个重要选择，想先比较利弊。|Let's weigh the pros and cons of {0}.|咱们权衡一下{0}的利弊吧。|选择:moving=搬家/this plan=这个方案/working from home=居家办公/waiting=再等等||pros and cons 是成对出现的利与弊。of 后面的动作用 -ing。
+社框|As far as I know, …|你有一些消息，但没法完全确定。|As far as I know, {0}.|据我所知，{0}。|目前知道的事:it's free=这是免费的/he's still here=他还在这里/they're open=他们还在营业/it's on Friday=时间定在周五||先说清自己知道的范围，再陈述消息。
+社短|see your point|你理解对方，但想委婉补充另一面。|I see your point, but {0}.|我明白你的意思，但{0}。|保留意见:I'm not sure=我还拿不准/it's too late=太晚了/we need a plan=我们需要个计划/it might work=也许能行||point 指对方的观点。先表示理解，再用 but 补充。
+日框|It's worth …|朋友挑选旅行目的地，问你的意见。|It's worth {0}.|{0}很值得。|值得做什么:a visit=去一趟/trying=试一试/a closer look=仔细看看/the wait=等一等||worth 后跟名词或 -ing 形式。
+社整|I'm all for …|大家商量改变计划，你举双手赞成。|I'm all for {0}.|我完全赞成{0}。|赞成什么:it=这件事/trying again=再试一次/a short break=休息一会儿/leaving early=早点出发||all 加强语气，表示非常支持。
+
+
+#日常寒暄
+社整|What's new with you?|好久没见的朋友迎面走来。|{0} What's new with you?|{0}你最近有什么新鲜事？|如何开场:Long time no see!=好久不见！/Hey!=嘿！/Good to see you!=见到你真好！/Hi there!=你好呀！||先打招呼再问近况。What's new with you 里重读 new。
+日搭|take medicine|同住的人提醒你别忘了吃药。|I took my medicine {0}.|我{0}吃过药了。|什么时候:this morning=今天早上/after breakfast=早饭后/at eight=八点/an hour ago=一小时前||吃药说 take medicine。took 是 take 的过去式。
+日整|I've got a cold.|打着喷嚏找纸巾，朋友问怎么了。|I've got {0}.|我{0}了。|身体状态:a cold=感冒/a headache=头疼/a sore throat=嗓子疼/a cough=咳嗽||I've got 在这里表示现在的状况。留意 a cold 中的 a。
+社框|How was …?|午休聊天，顺口问问对方过得如何。|How was {0}?|{0}怎么样？|问什么:your weekend=你周末过得/your trip=这趟旅行/your day=你今天过得/the interview=面试||已经结束的事用 was。这里的选项都是单数。
+社短|catch up|老朋友碰面，想找时间多聊聊。|Let's catch up {0}.|咱们{0}叙叙旧吧。|何时或怎样:over coffee=边喝咖啡边/soon=找个时间/this weekend=这周末/after work=下班后||catch up with someone 在社交场合常指聊聊彼此的近况。
+日搭|get some sleep|朋友一脸疲惫，叮嘱对方早点休息。|Try to get some {0}.|尽量{0}。|需要什么:sleep=睡一会儿/rest=休息一下/fresh air=呼吸点新鲜空气/exercise=锻炼一下||把 get some 和后面的名词搭配起来记。
+社框|Have you been … lately?|久别重逢，想了解朋友最近的生活。|Have you been {0} lately?|你最近{0}吗？|近况:busy=忙/working out=有健身/traveling=有出去旅行/reading much=经常看书||lately 常和现在完成时连用。busy 是形容词，working out 表示持续的活动。
+日整|I'm on my way.|朋友发消息问你到哪儿了。|I'm on my way {0}.|我正在去{0}的路上。|去哪儿:to work=上班/to the station=车站/to the office=办公室/to class=上课||只说 I'm on my way 也可以。回家则直接说 on my way home。
+日短|grab a bite|快到午饭时间，问身边的人饿不饿。|Want to grab a bite {0}?|想{0}去吃点东西吗？|时间:now=现在/after class=下课后/later=一会儿/before we leave=走之前||随口邀请时，常省去开头的 Do you。
+社整|Have a good one!|和咖啡店员道别，送上一句祝福。|Have a {0}!|{0}！|祝愿:good one=祝你愉快/great day=祝你今天愉快/nice weekend=周末愉快/safe trip=一路平安||good one 是很随意的告别语，也可以明确说出祝愿的事。
+
+#兴趣爱好
+日框|I'm really into …|新认识的朋友问你下班后喜欢做什么。|I'm really into {0} these days.|我最近特别喜欢{0}。|兴趣:pottery=陶艺/pour-over coffee=手冲咖啡/climbing=攀岩/taking photos=拍照||be into 后面接名词或 -ing。these days 表示最近。
+日搭|play the guitar|聊到学生时代，你说起以前的爱好。|I used to play {0}.|我以前常{0}。|爱好:the guitar=弹吉他/the piano=弹钢琴/tennis=打网球/basketball=打篮球||乐器名前常加 the，球类运动一般不加。used to 表示以前经常做。
+社短|give it a try|有人推荐了一项从没接触过的运动。|I'd like to give {0} a try.|我想试试{0}。|尝试什么:it=看/surfing=冲浪/yoga=瑜伽/skating=滑冰||give something a try 可以把想尝试的事放在中间。
+日整|It's my first time …|第一次参加体验课，和旁边的人聊起来。|It's my first time {0}.|这是我第一次{0}。|体验:doing this=做这件事/skiing=滑雪/playing golf=打高尔夫/using this camera=用这台相机||first time 后可以接 -ing 短语来说明体验。
+日框|I spend … doing …|朋友好奇你每天练习多久。|I spend {0} {1} every day.|我每天花{0}{1}。|花多久:ten minutes=十分钟/half an hour=半小时/an hour=一小时|做什么:reading=看书/practicing English=练英语/drawing=画画|spend 后先放时间，再放 -ing 形式的动作。对比 It takes … to …。
+日搭|go hiking|计划周末运动，聊聊平时的安排。|I usually go {0} on Sundays.|我通常周日去{0}。|休闲活动:hiking=徒步/swimming=游泳/cycling=骑车/fishing=钓鱼||不少休闲活动可以用 go 加 -ing 表达。
+日短|pick up …|休假回来，分享新学会的技能。|I picked up {0} last year.|我去年学了点{0}。|新技能:a little Spanish=西班牙语/the basics of coding=编程基础/a few dance moves=舞步/some useful phrases=实用短语||pick up 在这里表示接触中自然学会。
+情框|What I love about …|有人好奇你为何喜欢这项爱好。|What I love about {0} is {1}.|我喜欢{0}，是因为{1}。|爱好:hiking=徒步/cycling=骑车/running=跑步|原因:the freedom=它让人自由/the fresh air=可以呼吸新鲜空气/the challenge=它有挑战性|先说爱好，再用 is 点出最吸引你的部分。
+日短|make time for …|工作再忙，也想留点时间给自己。|I try to make time for {0}.|我尽量抽时间{0}。|留给什么:reading=阅读/my hobbies=做自己喜欢的事/a walk=散步/music=听音乐||make time for 强调主动腾出时间。
+社整|That's my kind of …|听到朋友的周末安排，正合你意。|That's my kind of {0}!|这正是我喜欢的{0}！|什么类型:weekend=周末/movie=电影/music=音乐/holiday=假期||my kind of 后面直接接你喜欢的事物。
+
+#求助询问
+社框|Could you give me a hand …?|搬家时有几个箱子太重，需要搭把手。|Could you give me a hand with {0}?|可以帮我处理一下{0}吗？|需要帮忙的事:these boxes=这些箱子/the luggage=行李/this form=这张表格/the dishes=这些碗碟||give me a hand 是搭把手。用 with 说明具体的事。
+日整|Where can I find …?|刚到陌生商场，向工作人员问路。|Where can I find {0}?|请问哪里有{0}？|找什么:the elevator=电梯/a restroom=洗手间/an ATM=取款机/the exit=出口||用 Where can I find 加上要找的物品或地点。
+职搭|ask a question|课上没听明白，想插话提个问题。|Can I ask {0} a question?|我能问{0}一个问题吗？|问谁:you=你/him=他/her=她/the team=团队||ask someone a question 中间的人用宾格。
+日短|look for …|进店后店员过来询问你的需求。|I'm looking for {0}.|我在找{0}。|物品:a charger=一个充电器/a gift=一份礼物/a notebook=一本笔记本/a raincoat=一件雨衣||把 looking for 连起来说。look for 强调寻找的过程。
+社框|Would you mind …?|对方说得有些快，礼貌地请他调整。|Would you mind {0}?|能麻烦你{0}吗？|请求:slowing down=慢一点/saying that again=再说一遍/writing it down=写下来/speaking up=大点声||mind 后用 -ing。如果是征求对方对你行动的意见，可用 mind if I …。
+日整|Is there … nearby?|到了一座新城市，想找个地方坐坐。|Is there {0} nearby?|附近有{0}吗？|地点:a cafe=咖啡馆/a park=公园/a bookstore=书店/a pharmacy=药店||询问附近有没有某个地方，单数名词前记得加 a 或 an。
+职短|follow up on …|上周的申请还没回音，写信问进度。|I'm following up on {0}.|我想跟进一下{0}。|跟进什么:my application=我的申请/our call=我们那次通话的事/my last email=上封邮件的事/the order=订单||follow up on 后面接需要跟进的事。邮件里也常用。
+社框|Could you tell me how to …?|在车站自助机前，请旁边的人指点。|Could you tell me how to {0}?|能告诉我怎么{0}吗？|操作:buy a ticket=买票/use this=用这个/change the language=切换语言/get a refund=退款||how to 后面接动词原形。问路可以接 get to the station。
+日搭|book a table|打电话向餐厅订位。|I'd like to book a table for {0} at {1}.|我想订{1}的{0}人桌。|几个人:two=两/four=四/six=六|几点:six=六点/seven thirty=七点半/eight=八点|for 后说人数，at 后说时间。I'd like to 比 I want to 更委婉。
+职整|Does that work for you?|协商见面时间，确认对方是否方便。|{0} Does that work for you?|{0}你方便吗？|提议:Let's meet at nine.=咱们九点见。/How about Monday?=周一怎么样？/I can call at noon.=我可以中午打电话。/Let's talk after lunch.=午饭后聊吧。||这里 work 表示合适或可行。先提个具体方案再问。
