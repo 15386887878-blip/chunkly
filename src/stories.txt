@@ -1,0 +1,398 @@
+#咖啡馆的下午|The Corner Café|cafe|两位同事商量项目进度，其中一人主动请客|两位朋友比较两家咖啡馆的价格|两位同事商量为全公司订晚餐
+After work, Ben and I went to the little café across the street.|下班后，我和本去了街对面的小咖啡馆。
+Ben looked at the menu and laughed.|本看着菜单笑了。
+@1
+He finally picked coffee, and we opened the photos for our project.|他最后选了咖啡，我们打开了项目照片。
+I pointed to three empty spaces on the last page.|我指了指最后一页的三处空白。
+@2
+Ben offered to take the missing pictures on Saturday.|本主动提出周六去补拍照片。
+When he reached for his wallet, I pushed the bill away from him.|他伸手去拿钱包时，我把账单从他面前移开。
+@0
+?本打算哪天补拍照片？|周六|周五|周日|7
+?最后一句在这个场景里是什么意思？|说话的人会付账|本需要重新选饮料|项目的费用超支了|8,9|他刚伸手拿钱包，讲述者就把账单推开。结合这个动作，on me 表示由我付钱。
+>给帮你加班的同事发条消息。说清还缺什么，约个时间，并提出请对方吃饭。|Thanks for helping with the photos. The thing is, we still need a picture of the entrance. Could we meet there on Saturday morning? Lunch is on me.
+
+#周末的安排|A Sunday in the Kitchen|daily|两个人在家提前准备工作日的午餐|一家人选餐厅庆祝生日|朋友们商量周末野餐的分工
+We had planned a picnic, but the park was closed after a storm.|我们本来打算野餐，但暴风雨后公园关闭了。
+@0
+I found a bag of carrots and a few tomatoes in the fridge.|我在冰箱里找到一袋胡萝卜和几个番茄。
+My sister suggested making enough soup for five lunches.|姐姐提议一次做够五顿午饭的汤。
+@1
+She put the soup into small boxes and wrote a date on each one.|她把汤分装进小盒，每个都写上日期。
+It took most of the afternoon, but now we can sleep a little longer on workdays.|虽然忙了大半个下午，工作日却能多睡一会儿了。
+@2
+?她在每个盒子上写了什么？|日期|配料|人名|6
+?为什么他们以后早上能多睡一会儿？|午餐已经备好|换了离家更近的工作|公园重新开放了|4,6|把 five lunches 和分装、标日期的动作连起来看，就知道工作日的午饭已经备好了。
+>给室友解释一次临时改变的周末计划。提出一件能让下周轻松些的事，再说明好处。|It started raining, so I ended up staying home. How about cooking a few dinners together this evening? In the long run, it'll save money and give us more time after work.
+
+#老朋友的新爱好|Boxes at the Door|friends|老朋友重逢，聊起陶艺并一起搬东西|两人计划开办收费的绘画班|邻居们在讨论搬家公司的报价
+I was carrying two heavy boxes into the community center when I saw June.|我正抱着两个沉箱子往社区中心走，看到了琼。
+She put down her bike and waved.|她放好自行车，朝我挥了挥手。
+@0
+I lifted the lid and showed her a row of tiny blue cups.|我打开盖子，给她看一排小蓝杯。
+@1
+The class was about to start upstairs, and I still had another box outside.|楼上的课快开始了，外面还有一个箱子。
+@2|能帮我搬一下这些箱子吗？
+June carried the cups up and stayed to make a bowl of her own.|琼把杯子搬了上去，还留下来亲手做了一个碗。
+?琼后来做了什么？|一只碗|一只蓝杯|一个盒子|8
+?为什么这时要请琼帮忙？|上课在即，还有东西没搬完|琼比老师更了解陶艺|箱子里的东西打碎了|6,7|was about to start 表示课马上要开始。外面还有一箱东西，所以这时需要帮忙搬。
+>你在社区中心遇见老同学。用一条消息介绍最近的新爱好，再请对方帮一个具体的忙。|It was great seeing you again! I'm really into taking photos these days. Could you give me a hand with the lights at our next class? I'll bring the camera.
+
+#最后一个名额|One Place Left|office|同事边吃东西边商量培训名额|同事在争论谁该替别人加班|两个人决定取消晚上的聚餐
+At five, our manager sent us a link to a weekend design course.|五点时，经理发来周末设计课的链接。
+There was one place left, and registration closed at seven.|只剩一个名额，七点截止报名。
+@2
+Sam rubbed his eyes and shut his laptop.|萨姆揉揉眼睛，合上了电脑。
+@1
+I knew neither of us had eaten since breakfast.|我知道我俩从早饭后就没吃过东西。
+@0
+Over sandwiches, we agreed that Sam could use the course for his new role.|吃三明治的时候，我们一致认为这门课对萨姆的新岗位有用。
+?报名什么时候截止？|晚上七点|下午五点|周末上课前|2
+?为什么最后把机会给萨姆？|课程对他的新岗位有帮助|他已经交过学费|他吃饭比较快|2,8|one place left 说明只能选一个人。最后一句的 new role 解释了这门课对萨姆的价值。
+>为一项今天就得决定的事情写一条工作消息。说明时间限制，并邀请同事一起商量。|We need to make a decision today. The workshop closes at six, and there are only two places left. Do you feel like grabbing a bite before we choose?
+
+#换条路上班|The New Route|daily|同事回想公交线路的变化，讨论新路线是否值得|同事想一起买车去上班|同事决定搬到车站旁边
+@0
+Last week the city added a faster service that stops outside our office.|上周市里增加了一条快线，停在办公室门口。
+My coworker said we had tried that route together last summer.|同事说去年夏天我们一起试过那条线路。
+At first I couldn't picture it, but then she mentioned the bright red seats.|起先我想不起来，直到她提到鲜红色的座椅。
+@1
+The new bus costs a little more, but it saves me twenty minutes each way.|新公交贵一点，但单程能省二十分钟。
+@2
+?坐快线单程能节省多久？|二十分钟|十分钟|四十分钟|6
+?什么细节唤起了这段记忆？|座椅的颜色|车票的价格|办公室的门牌|4,5|先看 but then 后面出现的细节，再听 do remember。这里的 do 加强了“真想起来了”的语气。
+>向新来的同事推荐一种通勤方式。比较时间或价格，最后给出自己的判断。|I take the subway to work. It costs a bit more than the bus, but I never have to worry about traffic. If you ask me, it's worth it.
+
+#社区中心的演出|Back on Stage|friends|参加社区演出的长者重新拿起乐器|一位老师在社区中心推销乐器|家人去诊所领取一份检查结果
+Grandpa called me before his first concert in years.|外公在多年后的首场演出前给我打电话。
+I asked if he had everything he needed.|我问他东西都带齐了吗。
+@0
+At the community center he stopped a volunteer in the lobby.|到社区中心后，他在大厅里叫住一名志愿者。
+@2
+The music room was on the third floor, and his piano teacher was waiting.|音乐室在三楼，钢琴老师正在等他。
+A boy pointed to an old photo of Grandpa in a band.|一个男孩指着他以前在乐队里的照片。
+@1
+Today, though, he played the piano for us.|不过今天，他为我们弹的是钢琴。
+?音乐室在哪一层？|三楼|一楼|二楼|6
+?照片里的外公和今天有什么不同？|以前弹吉他，今天弹钢琴|以前是老师，今天是志愿者|以前独奏，今天没有上台|8,9|used to 讲的是过去的习惯。下一句用 Today 和 though 转到今天演奏的另一件乐器。
+>给朋友写几句演出后的见闻。说说某个人以前做什么、现在有什么变化，再补一个现场细节。|My grandfather played the piano today. He used to play the guitar in a band. A little boy found his old photo downstairs and asked for a picture with him.
+
+#突然消失的文件|The Missing File|office|队友分头处理文件丢失的问题|同事打电话推迟一场比赛|朋友准备下班后一起爬山
+Our poster disappeared from the shared folder an hour before printing.|海报在送印前一小时从共享文件夹消失了。
+Nora had been staring at the screen since breakfast.|诺拉从吃早饭时就一直盯着屏幕。
+@1
+I told her to get some air while I checked the older folders.|我请她出去透透气，自己查看旧文件夹。
+@2
+She asked how she would know when to come back.|她问怎么知道什么时候回来。
+@0
+Ten minutes later I found the poster under its original name and called her.|十分钟后，我用原来的文件名找到了海报，给她打了电话。
+?最后是怎样找到海报的？|按原文件名查找|重新设计了一张|请印刷店发回文件|8
+?说话者承诺打电话是为了什么？|让诺拉知道何时回来|联系印刷店询价|通知经理调整早饭时间|6,7|诺拉刚问何时回来，接着就听到 give you a bell。在这里，答话的人会打电话通知她。
+>同事找不到一份材料。写消息分配下一步行动，并说清何时、怎样联系对方。|Please take a short break while I check the shared drive. I'll figure out what happened to the notes. I'll give you a bell as soon as I find them.
+
+#一张特殊的票|More Than a Ticket|daily|一张博物馆门票包含了意外的额外体验|游客因为票价太高放弃参观|朋友错过了最后一班车
+@0
+I bought a museum ticket just to see a single painting.|我买博物馆门票本来只为看一幅画。
+A guide noticed the green mark on my ticket and led me to a studio.|导览员注意到票上的绿色标记，带我去了工作室。
+I had wondered why my ticket cost more than my brother's.|我一直纳闷为什么我的票比弟弟的贵。
+The guide explained that it included a printing workshop.|导览员解释说票里包含一节版画体验课。
+@1
+I left with three prints and a new hobby.|我带着三张版画离开，还多了一个新爱好。
+@2
+?门票上有什么标记？|绿色标记|红色数字|蓝色星星|3
+?为什么说这笔钱花得值？|除了看画还参加了工作坊|退回了两张票的钱|买到了画家的原作|2,5|原先只打算看一幅画，票里还包含版画体验课。这个意外的收获解释了为什么觉得票钱花得值。
+>向同学介绍一次比预期更划算的体验。写清原本的打算、意外收获和感受。|You won't believe what happened at the museum. My ticket included a lesson, so I made a print for my sister. I really got my money's worth.
+
+#第一次上课|A Different First Lesson|thinking|感冒的学员询问能否换一种方式上课|老师建议全班改学另一门语言|新学员正在预约线下体检
+I had waited a month for my first singing lesson.|我等了一个月才等到第一堂声乐课。
+That morning I called the teacher before leaving home.|那天早上，我出门前给老师打电话。
+@2
+@0
+I didn't want to miss the lesson or bring a cold into the studio.|我既不想缺课，也不想把感冒传到教室里。
+She offered an online session where I could listen and mark the rhythm instead.|她提议在线上课，我可以只听和标节奏。
+@1
+We spent half an hour clapping along to my favorite song.|我们跟着我最喜欢的歌拍了半小时节拍。
+?线上课实际做了什么？|跟着音乐打拍子|录制了整首歌|背诵歌词|8
+?学员为什么接受这个安排？|能参与课堂，又不用到现场|可以提前结束整个课程|老师答应退学费|5,6|学员担心缺课，也不想传染别人。online session 让这两个顾虑都得到了解决。
+>你不能参加一次线下活动。写给老师说明情况，礼貌提问，并提出一个替代方案。|Can I ask you a question about tomorrow's class? I've got a cold, but I'd still love to join. Could I listen online and send you my notes afterward?
+
+#出发前十分钟|The Early Show|friends|两个人核对车票后赶上了早场演出|两个同事因通勤太远决定辞职|朋友让剧院帮忙改签周末车票
+My office is just around the corner from home.|我的办公室离家很近。
+@2
+So when my sister suggested a show near the office, I thought we had plenty of time.|所以妹妹提议去办公室附近看演出时，我以为时间很充裕。
+She reminded me that the theater had moved across town.|她提醒我，剧院早已搬到城市另一头。
+@0
+She had, and the starting time on the tickets was half an hour earlier than I expected.|她订过了，票上的开演时间比我以为的早半小时。
+We ran from the bus stop and sat down just as the lights went out.|我们从公交站跑过去，灯光熄灭时刚好坐下。
+@1
+?演出比预想早了多久？|半小时|十分钟|一小时|6
+?最初为什么觉得时间充裕？|以为剧院还在办公室附近|已经开车抵达剧院|以为订的是明天的票|3,4|起初以为演出在办公室附近。had moved 说明在这次对话之前，剧院就已经搬走了。
+>写一条出门前的提醒，告诉朋友路上要多久，询问订票情况，再确认集合时间。|It takes forty minutes to get to the new theater. Speaking of which, did you book the tickets? Let's meet at the bus stop at five so we have time to spare.
+
+#雨中的邀请|A Wet Evening|friends|一场大雨让客人犹豫是否赴约|一群人决定在户外办婚礼|朋友因为找不到地址取消了晚餐
+I looked out of the window and told my brother how I felt about the party.|我望向窗外，告诉哥哥自己对聚会的想法。
+@2
+Then I remembered that it was Nina's last night in town.|这时我想起，这是妮娜在城里的最后一晚。
+We grabbed our coats, but halfway there the sky went dark.|我们抓起外套出门，走到一半天就暗了。
+@0
+Nina opened the door with two towels in her hands.|妮娜开门时手里拿着两条毛巾。
+@1
+We stayed until midnight, telling stories about our first year at school.|我们一直聊入学第一年的事，待到了午夜。
+?妮娜开门时拿着什么？|毛巾|外套|雨伞|6
+?什么让说话者改变了主意？|朋友即将离开|聚会改在了室内|雨已经完全停了|2,3|would rather 说出原先的打算。接着出现的 last night in town 解释了为什么最后还是出了门。
+>写给一位即将搬走的朋友，解释差点没去聚会的原因，并描述当晚印象最深的一刻。|We got caught in heavy rain on the way to your party. I'm glad we made it. My favorite part was hearing those stories about our first week at school.
+
+#没电的手机|Behind the Camera|daily|新手摄影志愿者回顾第一次拍摄|两人在商店讨论手机保修|游客在机场等待出租车
+On Monday my colleague pulled up a chair beside me.|周一，同事拉了把椅子坐到我身边。
+@0
+I told her about taking pictures at a local race on Saturday.|我跟她讲了周六为社区比赛拍照的事。
+When the organizer handed me a camera, I warned him.|组织者递给我相机时，我先提醒了他。
+@1
+Halfway through the race, my phone died just as I needed the runners' names.|比赛过半时，我正需要选手的名字，手机却没电了。
+I walked over to the information desk and explained the problem.|我走到问讯台说明了情况。
+@2
+A volunteer lent me one, and I sent the pictures that evening.|一名志愿者借给我一个，当晚我就发出了照片。
+?比赛是星期几举行的？|周六|周日|周一|3
+?为什么急着给手机充电？|要查选手姓名|要用手机当相机|要联系修理店|6,8|just as 说明两个情况恰好撞在一起。正要查名字时手机没电，才急着找充电器。
+>写一段周末日记，说说第一次做某件事时遇到的小麻烦，以及谁帮了你。|It was my first time taking photos at a race. My phone died, so I went looking for a charger. A volunteer helped me out just in time.
+
+#迟到的列车|A Late Arrival|daily|列车晚点，乘客努力保留与家人的约定|家人临时决定取消旅行|乘客请司机改走一条近路
+The train stopped just outside the city, and the driver made an announcement.|火车在城外停了下来，司机发出广播。
+@2|今天这趟列车会稍晚到站。
+My colleague suggested eating at the station while we waited for a connection.|同事建议等换乘时在车站吃饭。
+@0
+My mother was coming to visit for the first time in two years.|妈妈两年来第一次来看我。
+I sent her the new arrival time and one more message.|我给她发了新的到站时间，又补了一句。
+@1
+She replied with a picture of two bowls of noodles waiting on the kitchen table.|她回了一张厨房桌上两碗面等着我的照片。
+?谁建议在车站吃饭？|同事|妈妈|司机|3
+?为什么婉拒同事的提议？|想回家与妈妈相聚|不愿换车|已经在火车上吃过了|4,5|already made plans 表示已有安排。后面的 for the first time in two years 解释了这次见面为什么重要。
+>写给正在等你的人，说明晚到的原因，给出新时间，并表达期待。|We're running a bit behind today. The train stopped outside the city, so I'll be home around eight. Please start dinner without me. I can't wait to see you!
+
+#街角的小摊|Saturday Flowers|friends|摊主分享卖花的经历和影响生意的因素|顾客想租一间新公寓|朋友准备去国外参加园艺比赛
+People often ask how I started selling flowers on Saturday mornings.|大家常问我是怎么开始每周六早上卖花的。
+@0
+My neighbor gave me a few plants, and soon I had more flowers than I could keep.|邻居送了几株植物，很快我就有了多得放不下的花。
+A friend said smaller bunches might be easier for students to afford.|朋友说，小一点的花束学生也许负担得起。
+@1
+She also asked whether I always sold out before lunch.|她还问我是不是总在午饭前卖完。
+@2
+On sunny days people stop to talk, but in the rain they hurry straight past.|晴天人们会停下聊天，雨天则匆匆走过。
+?最初的植物从哪里来？|邻居送的|市场买的|学校发的|3
+?朋友建议卖小花束，主要考虑什么？|学生的预算|植物的高度|午饭时间|4,5|afford 是“买得起”。朋友提议缩小花束，是在考虑学生能接受的价钱。
+>给打算摆摊的朋友写两条建议。谈谈定价和天气，解释你为什么这样建议。|That's a good point about the price. Smaller bunches might attract more students. As for how much to bring, it depends on the weather. Check the forecast on Friday.
+
+#一起读一本书|Ten Pages at a Time|cafe|语言伙伴调整读书会的交流节奏|两个人因咖啡价格争执|一名学生决定退出所有社团
+When Leo asked how I finished so many short books, I told him my secret.|利奥问我怎么读完这么多短篇读物，我告诉了他秘诀。
+@1
+He wanted to hear about my latest story, so I suggested a meeting.|他想听听我最近读的故事，于是我提议见面聊。
+@0
+At the café he read his favorite page aloud, so fast that I lost the thread.|在咖啡馆里，他大声读出最喜欢的一页，快得让我跟不上。
+@2
+This time he stopped after each paragraph and let me guess what would happen next.|这次他每段都停下来，让我猜接下来会发生什么。
+?说话者每天读多久？|十分钟|一小时|半小时|2
+?为什么第二遍读完一段就停？|给听的人理解和预测的时间|等咖啡凉下来|把书翻译成另一种语言|5,7|lost the thread 表示跟不上故事的思路。每段停一下，听的人就有机会想想接下来会发生什么。
+>给你的语言搭档发消息，介绍一个日常阅读习惯，约时间见面，并礼貌地提出一个请求。|I spend ten minutes reading every day. Let's catch up over coffee this weekend and talk about the story. Would you mind reading your favorite part a bit more slowly?
+
+#地图上的两个点|A Pin in the Wrong Place|daily|定位出错后，朋友们改约在容易找到的地方|客服教顾客购买火车票|游客争论该去哪个城市
+The map showed Mia and me standing on opposite sides of the river.|地图显示米娅和我站在河的两岸。
+We were actually outside the same shopping center, each at a different door.|其实我们都在同一家商场外，只是站在不同的门口。
+@1
+I sent a screenshot to customer support and got a quick reply.|我给客服发了截图，很快得到回复。
+@2
+Rather than wait for a fix, Mia suggested a place we both knew.|米娅提议去一个我们都熟悉的地方，不再等软件修好。
+@0
+Five minutes later we were standing under the big clock together.|五分钟后，我们一起站在了大钟下面。
+?两人原本实际在什么地方？|同一家商场的不同入口|河的两岸|不同的车站|2
+?米娅的提议解决了什么问题？|可以不依赖错误的定位碰头|可以申请退款|能让客服立即修好地图|6,7|a place we both knew 是双方都认得的地点。直接约在车站，就不用继续依赖地图定位。
+>写给一位正在找你的朋友，说明定位出了什么问题，再提出一个容易辨认的碰头点。|I'm losing patience with this app. It keeps putting me across the river. How about meeting at the station instead? I'll wait beside the clock at the main entrance.
+
+#离办公室更近一点|Two Front Doors|office|面对搬家的机会，一对伴侣权衡租金和通勤|两个人商量一起开房产公司|房东通知租客必须立刻搬走
+@0
+She was looking for someone to take over her apartment near my office.|她在找人接手她那套靠近我办公室的公寓。
+The rent was higher, but I could walk to work in five minutes.|房租更高，但走到公司只需五分钟。
+I needed to talk to my partner before giving her an answer.|我需要先和伴侣商量再答复她。
+@1
+That evening I took out a notebook and drew a line down the middle.|那天晚上，我拿出笔记本，在中间画了一条线。
+@2
+We put the shorter commute on one side and the extra rent on the other.|我们一边写通勤更短，另一边写租金更高。
+?从新公寓走到办公室要多久？|五分钟|十五分钟|半小时|3
+?说话者为何没有当场接受？|想和伴侣一起比较利弊|对方还没说租金|还没找到工作|4,7|把先和伴侣商量、再 weigh the pros and cons 连起来看，两人要一起衡量搬家的利弊。
+>给伴侣写一段关于换房的留言，列出一利一弊，并说清何时需要回复。|I ran into a friend at the station. Her apartment is available, but the rent is higher. Let's weigh the pros and cons of moving before I call her back tomorrow.
+
+#星期天的山路|The Early Hike|friends|徒步前夜和清晨的准备|露营者在山上迷了路|朋友在咖啡馆挑选登山鞋
+@1
+Last weekend my cousin decided to come along for the first time.|上周末，表弟决定第一次跟我一起去。
+At midnight he was still sending me pictures of different backpacks.|到了午夜，他还在给我发各种背包的照片。
+I reminded him that our bus left at six and sent one last message.|我提醒他车六点就开，又发了最后一句。
+@0
+At the trail entrance he looked around and yawned.|到了步道入口，他打着哈欠四处张望。
+@2
+I handed him a cup of hot coffee from my bag, and we set off.|我从包里拿出热咖啡递给他，我们出发了。
+?他们要坐几点的车？|六点|七点|十二点|4
+?表弟到入口就找咖啡馆，最可能的原因是什么？|前一晚睡得晚，早上很困|想买新背包|想找另一位向导|3,6|午夜还在发消息，第二天到了入口又打哈欠。两条线索都支持睡眠不足这个推测。
+>给第一次同行的朋友发一条徒步提醒。提到平时的安排、集合时间和前夜准备。|I usually go hiking on Sundays. Our bus leaves at six, so let's meet a little earlier. Pack your bag tonight and try to get some sleep.
+
+#团队的新工具|Learning the Ropes|office|团队给新手留出练习时间并调整会议安排|同事准备彻底放弃一款软件|公司把聚餐和会议都取消了
+It was my second day using the new drawing software.|这是我使用新绘图软件的第二天。
+I could finally draw a floor plan without asking for help every few minutes.|我终于能画出平面图，不必隔几分钟就求助。
+@1
+The team wanted to see a finished design on Wednesday, but the kitchen was still missing.|团队想周三看成品，可厨房还没画。
+My manager looked at the plan and made a suggestion.|经理看了看图纸，提出一个建议。
+@2
+She asked if I still wanted to join everyone for a meal that evening.|她问我当晚还愿不愿意和大家一起吃饭。
+@0
+?设计图还缺什么？|厨房|卧室|大门|4
+?哪一点说明新手确实在进步？|不必频繁请别人帮忙了|已经完成整个设计|得到了新的绘图软件|2,3|without asking for help every few minutes 给出了进步的具体表现，也解释了 get the hang of it 的含义。
+>给团队写一条进度更新。说明刚学会了什么、还缺什么，并提出新的会议时间。|I'm getting the hang of the software. The floor plan is ready, but the kitchen still needs some work. Let's put off the meeting until Friday so I can finish it.
+
+#码头的午后|The Last Boat|daily|游客错过渡船后寻找过夜的办法|船长主动取消了下午的航程|游客决定把渡船换成飞机
+We spent the afternoon taking pictures of the old fishing boats.|我们一下午都在给老渔船拍照。
+When I finally checked my watch, it was already past five.|等我终于看表时，已经过了五点。
+@1
+We ran down the hill, but the ticket office was dark.|我们跑下山，售票处却已经熄灯。
+@0
+A local woman pointed out a campsite behind the lighthouse.|一位当地女士指给我们看灯塔后面的营地。
+I asked her about the cost.|我问她要花多少钱。
+@2
+Luckily we had a tent, so we stayed until the first boat the next morning.|幸好我们带了帐篷，于是留到第二天早上的第一班船。
+?营地在哪里？|灯塔后面|售票处楼上|渔船甲板上|6
+?女士对营地是否收费有多确定？|据她了解免费，但没有保证|明确表示必须付费|说她刚刚交过费|7,8|As far as I know 把说法限定在“据我所知”的范围内。听到这句，不能把免费当成保证。
+>给朋友写一段旅行插曲。用一句话概括结果，再说说你临时找到了什么办法。|Long story short, we missed the ferry. I didn't realize it was so late. A woman showed us a campsite by the lighthouse, so we slept there and caught the first boat the next day.
+
+#等待回音|The Volunteer Desk|office|申请人跟进志愿者岗位并谈到语言经历|旅行者请朋友代订西班牙的酒店|两个人计划一起开语言学校
+I called the visitor center on Monday and recognized my former classmate's voice.|周一我给游客中心打电话，听出了老同学的声音。
+She asked how things were going.|她问我近况如何。
+@0
+I told her why I was calling.|我告诉她打电话的原因。
+@2
+The center needed volunteers who could give directions to visitors from abroad.|中心需要能给外国游客指路的志愿者。
+She wanted to know if I spoke any other languages.|她想知道我是否还会别的语言。
+@1
+She invited me to help at the information desk on a trial basis.|她邀请我先去问讯台试做一段时间。
+?游客中心需要志愿者帮什么忙？|指路|预订酒店|教授语言|6
+?说话者为什么提到去年学的西班牙语？|展示和岗位有关的经历|解释上周为什么请假|要求更换面试语言|6,8|岗位需要为外国游客指路。提到自己学过西班牙语，正好回应了岗位对语言能力的需求。
+>给志愿者负责人写一封简短跟进邮件。说明申请的岗位、相关经历，并询问下一步。|I'm following up on my application for the visitor desk. I picked up a little Spanish last year and have helped tourists at our station. Could you tell me what the next step is?
+
+#面试前的晚上|A Practice Partner|thinking|队友帮忙安排模拟面试，同时处理项目期限|面试官要求整个团队重新提交作品|两人讨论要不要辞职创业
+My design interview was on Thursday, just before our team report was due.|我的设计岗位面试在周四，正好赶在团队报告截止前。
+@1
+Lena showed me a list of the sections she had already finished.|莉娜给我看了她已经完成的章节清单。
+@2
+She suggested practicing interview questions at her apartment after work.|她建议下班后去她家练习面试题。
+@0
+My friend Leo had interviewed for a similar job and knew what to expect.|我朋友利奥以前面试过类似的岗位，知道大致情况。
+Lena set a third chair at the table.|莉娜在桌旁添了第三把椅子。
+?面试安排在什么时候？|周四|周一|周六|1
+?最后添一把椅子暗示了什么？|莉娜同意利奥一起参加|面试地点换到了莉娜家|团队要招第三位员工|6,8|先问能否带一个朋友，随后莉娜添了第三把椅子。她的动作给出了肯定的答复。
+>向愿意陪你练习的朋友说明担心的事，提出带一位有经验的同伴，并说明原因。|I'm worried about the interview on Thursday. Would you mind if I brought a friend to our practice session? He has done a similar interview and could give us some useful feedback.
+
+#搬家后的第一年|A Longer Walk Home|friends|说话者回顾搬家前的顾虑和一年后的感受|邻居劝说话者立刻离开社区|房东不同意延长租期
+A year ago my sister showed me a flat near a busy market.|一年前，姐姐给我看了菜市场附近的一套公寓。
+She said I would love walking to the shops, but I was worried about the noise.|她说我会喜欢步行购物，但我担心噪声。
+@2
+The owner gave me a few days to decide.|房东给了我几天时间考虑。
+@1
+I visited the street again at night and found it surprisingly quiet.|我晚上又去了一次，发现街道出奇安静。
+Now the baker knows my name and saves me a loaf every Sunday.|现在面包师知道我的名字，每周日都会给我留一个面包。
+@0
+?说话者最初担心什么？|噪声|租金|交通|2
+?哪次行动直接打消了对噪声的疑虑？|夜里再去看了一次|第一次和姐姐看房|周日去买面包|2,6|先找出担忧的来源，再看晚上实地听到的情况。surprisingly quiet 说明安静程度超出了预期。
+>写给犹豫要不要搬家的朋友。先接住对方的顾虑，再用自己的经历给一条具体建议。|I see your point, but I'm not sure the street is always noisy. Try visiting after dark. That's what I did. Looking back, moving here was a good idea.
+
+#清晨的车站|Before the First Train|daily|通勤者在车站帮助准备徒步的游客|两位同事讨论周末要不要加班|游客找人代买一张演出票
+A visitor stopped me at the ticket machine just before sunrise.|日出前，一位游客在售票机旁叫住我。
+@2
+I showed her how to choose a return ticket to the mountains.|我给她演示怎样买去山区的往返票。
+She noticed my walking boots and asked if I was going there too.|她注意到我的徒步鞋，问我是不是也要去那里。
+@0
+I explained that I led walks at the local nature center.|我解释说，我的工作是在当地自然中心带队徒步。
+She asked why I had chosen a job outdoors.|她问我为什么选择户外工作。
+@1
+Even on the same path, we notice something different every day.|即使走在同一条小路上，我们每天也会注意到不同的东西。
+?说话者演示了怎样选择哪种车票？|往返票|单程票|月票|3
+?为什么说话者穿徒步鞋去上班？|工作包括带队徒步|打算下班后去旅行|打算把鞋送给游客|5,6|说话者正在去上班的路上，工作又包括带队徒步。由此就能解释那双徒步鞋。
+>给第一次来你城市的人写条出行建议。说清如何买票，并介绍你喜欢的一项户外活动。|Choose a return ticket at the station and take the early train. What I love about hiking is the freedom to stop and look around. You can follow the river all morning.
+
+#晨会上的好消息|A Name on the Screen|office|员工获得肯定，随后婉拒当晚的庆祝邀请|经理在会议上宣布延长工时|客户因报告延期取消合作
+Our manager started the morning meeting by sharing her screen.|经理共享屏幕，开始早会。
+@2
+A customer had written to thank me for explaining a difficult return policy.|一位顾客写信感谢我解释了一项复杂的退货规定。
+I had spent a whole afternoon helping him, and I thought he had forgotten.|我花了整整一下午帮助他，原以为他已经忘了。
+@1
+My teammates wanted to take me out to celebrate that evening.|同事们想当晚请我出去庆祝。
+I had promised to read a story at my daughter's school, so I had to say no.|我答应去女儿学校讲故事，只好拒绝。
+@0
+I suggested lunch together the next day instead.|我提议改到第二天一起吃午饭。
+?顾客写信的目的是什么？|感谢耐心解释|要求更换商品|申请延长退货时间|3
+?说话者拒绝聚餐时是什么态度？|今晚不行，愿意改天约|不想再参加团队活动|认为这件事不值得庆祝|8,9|take a rain check 表示这次先婉拒、改天再约。主动提议第二天一起吃午餐，进一步说明了意愿。
+>回复同事的庆祝邀请。先表达感谢，再说明今天不方便，并主动提出另一个时间。|Thanks for sharing the customer's note. That made my day! I'll take a rain check on dinner because I have a school event tonight. Could we do lunch tomorrow instead?
+
+#错过的那班车|An Unexpected Stop|daily|误车带来一次意外的参观机会|朋友为了去画廊故意误车|乘客抱怨画廊没有按时开门
+@0
+The next one wasn't due for another two hours.|下一班车还得再等两个小时。
+My brother was surprised because I had left home before six.|弟弟很惊讶，因为我不到六点就出门了。
+@1
+I explained that I had gone to the wrong platform.|我解释说自己去了错误的站台。
+Across the road I saw a small gallery full of maps of our town.|马路对面有个小展馆，里面全是我们镇的地图。
+I found our old house on a map from the year I was born.|我在一张出生那年的地图上找到了老家。
+If you ever have an hour to spare at that station, go inside.|如果你在那个车站有一小时空闲，就去里面看看。
+@2
+?为什么没赶上火车？|走错了站台|起床太晚|参观地图展花了太久|5
+?最后一句推荐去哪里？|车站对面的小展馆|说话者以前的家|另一个站台|6,9|往前找值得一去的地点。老房子出现在地图上，而装满地图的小展馆才是可以进去参观的地方。
+>给经常在车站换乘的朋友写条推荐。交代你是如何发现这个地方的，给出一个值得去的理由。|I missed my train this morning and found a gallery across the road. It's worth a visit if you have time between trains. You can even look for your street on the old maps.
+
+#晚饭前的空档|A Table for Two|cafe|两个人利用预约前的空档吃点心和看书|一对朋友为取消订位争论|餐厅请顾客为新菜单写评论
+I called a restaurant near the library on Friday afternoon.|周五下午我给图书馆附近一家餐厅打电话。
+@2
+My friend arrived an hour early and found me reading on the steps.|朋友提前一小时到，看到我坐在台阶上看书。
+She pointed to a bakery and smiled.|她指着一家面包店笑了。
+@0
+We split a small roll and sat by the window with our books.|我们分吃了一个小面包，带着书坐到窗边。
+She wondered how I found time for books during a busy week.|她好奇我怎么在繁忙的一周里找到时间看书。
+@1
+Even twenty minutes before dinner can be enough for a chapter.|哪怕晚饭前二十分钟也足够读一章。
+?预订的餐位是几点的？|六点|五点|七点|2
+?两人为什么只分吃一个小面包？|不久后已经安排了正餐|面包店快关门了|餐厅不许带食物|2,3|餐厅订在六点，朋友早到了一小时。离正餐只剩一小时，先分个小面包垫垫肚子就合情合理。
+>为两个人写一条订位请求，再给同行朋友补一句提前到可以做什么。|I'd like to book a table for two at seven, please. Mia, if you arrive early, we can meet at the library. I try to make time for reading whenever I can.
+
+#线上交接|The Last Shift|office|同事离职前通过视频演示工作流程并约好保持联系|两个朋友争论周末旅行路线|新人决定放弃接手工作
+It was Jia's last day at the bookshop, and she invited me out after work.|这是佳在书店工作的最后一天，她约我下班后出去。
+I had been on my feet since six that morning.|我从早上六点起就一直站着忙。
+@1
+There was still one thing I needed to learn before she left.|她走之前我还有一件事要学。
+I opened the online order form and called her on video.|我打开线上订单表，给她打了视频电话。
+@2
+She showed me where to enter the delivery address and saved a copy for me.|她教我在哪里填收货地址，还给我存了一份副本。
+Before hanging up, we agreed to share our favorite book reviews.|挂断前，我们约好互相分享喜欢的书评。
+@0
+?佳演示了填写哪项信息？|收货地址|付款密码|员工编号|7
+?为什么更愿意在家视频通话？|站了一整天，已经很累|两个人住在不同国家|书店里不允许交谈|2,3|on my feet 在这里指长时间站着忙。读到后面的 not really up for，就能理解为什么没精力出门。
+>给即将离开的同事写一封简短邮件。请对方演示一个流程，并约好以后怎样联系。|Could you walk me through the order form before you leave? I still get stuck on the delivery page. Let's keep in touch by email and trade book recommendations.
+
+#海边的第一课|Back on the Board|friends|初学者摔了几次后决定继续练习|教练因为浪太大取消课程|游客在海边寻找遗失的手机
+@0
+I expected to stand up right away, but I fell into the water six times.|我本以为能立刻站起，结果落水了六次。
+My instructor saw how embarrassed I was and shook her head.|教练看到我有多尴尬，摇了摇头。
+@1
+She asked me to practice standing up on the sand before going back in.|她让我回水里之前先在沙滩练习站起。
+On my next wave I stayed on the board for three whole seconds.|下一道浪来时，我在板上整整站了三秒。
+When my friend suggested another lesson next weekend, I didn't hesitate.|朋友提议下周末再上一课，我毫不犹豫。
+@2
+?教练让学员先到哪里练习？|沙滩上|泳池里|深水区|5
+?最后一句传达了什么态度？|很愿意再上一课|害怕再次下水|觉得课程没有必要|7,8|didn’t hesitate 说明答应得很干脆。I’m all for it 表达了对再上一课的积极态度。
+>向一个刚开始学新技能的朋友讲讲自己的第一次尝试。描述一次失误和一次小进步，再给一句鼓励。|I tried surfing for the first time and fell in six times. It's not a big deal. I practiced on the sand and finally stood up for a few seconds. Give it another try!
+
+#周五的告别|Plans for Saturday|friends|同事下班前敲定周末一起逛集市的计划|两个人决定周末回办公室加班|同事在商量周一会议的流程
+On Friday afternoon, Jo asked if I had any plans for Saturday.|周五下午，乔问我周六有没有安排。
+I told her about a street market where you could buy old records and fresh bread.|我跟她说有个街头集市，能买老唱片和新鲜面包。
+She put her notebook away and reached for her coat.|她收起笔记本，伸手去拿外套。
+@1
+The best records usually disappear early, so I suggested a time.|最好的唱片通常很早就被买走了，所以我提了个时间。
+@2
+Jo agreed and said she would bring a bag for the bread.|乔同意了，还说会带个袋子装面包。
+We waved goodbye as the elevator doors closed.|电梯门关上时，我们挥手告别。
+@0
+?乔准备带什么？|装面包的袋子|录音设备|一把雨伞|7
+?为什么要早点集合？|好唱片很早就会卖掉|面包店下午才开|当天还要赶去开会|5,6|so 把原因和约定的时间连起来。好唱片很早就有人买走，因此约在九点见。
+>给同事发一条周末邀请。说明目的地、为什么想早到、几点见面，再用轻松的方式道别。|There's a market near the station on Saturday. The best records go early, so let's meet at nine. Does that work for you? Have a good one!

@@ -1,5 +1,6 @@
 'use strict';
 const M=ChunkModel, bank=M.parse(COURSE), KEY='chunkly.learning.v1';
+const stories=compileStories(STORIES,bank,M);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=sec=>String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0');
@@ -17,7 +18,7 @@ function toast(text){
 const today=()=>M.stamp(new Date());
 const blank=()=>({version:1,start:today(),days:{},favorites:[],own:[],entries:{},rate:.8,plans:{},talk:{},clips:{}});
 const getStored=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
-let state=getStored()||blank(), now=today(), page='today', current, values, isLoop=false, promptIndex=0, introOpen=false;
+let state=getStored()||blank(), now=today(), page='listen', current, values, isLoop=false, promptIndex=0, introOpen=false;
 let lib={scene:'全部',kind:'全部',topic:'全部',level:'全部',query:'',source:'全部',hide:false,limit:12};
 let countdown={total:60,left:60,end:0},talkClock={total:600,left:600,end:0},talkMode=0,clipBuffer,previewURL,customStep=0;
 const day=()=>state.days[now], tasks=()=>day().queue, done=()=>day().done;
@@ -35,8 +36,17 @@ function save(){
 }
 function begin(){
   now=today();
-  const queue=M.schedule(bank,now,state.days);
+  const seen=new Map();
+  for(const key of Object.keys(state.days).sort()){
+    const d=state.days[key],index=d.unit??stories.findIndex(s=>s.ids.includes(d.queue[0]));
+    if(key<now){for(const n of d.visited||[])seen.set(n,key);seen.set(index,key)}
+  }
+  const next=stories.slice().sort((a,b)=>(seen.get(a.id)||'').localeCompare(seen.get(b.id)||'')||a.id-b.id)[0];
+  const queue=next.ids.slice();
   state.days[now]??={queue,done:[],active:queue[0],practice:{}};
+  setupSkills();resetLocal();
+  day().visited??=[day().unit];
+  page=[...steps,'retell','talk'].includes(day().screen)?day().screen:'listen';
   select(day().active||tasks()[0]);save();
 }
 function select(id){
@@ -54,29 +64,31 @@ function markValue(){
 }
 function streak(){
   let n=0;
-  const completed=new Set(Object.keys(state.days).filter(k=>state.days[k].done.length).map(M.dayNo));
+  const completed=new Set(Object.keys(state.days).filter(k=>hasActivity(state.days[k])).map(M.dayNo));
   let d=M.dayNo(now);if(!completed.has(d))d--;
   while(completed.has(d--))n++;
   return n;
 }
 const weekNo=()=>Math.min(4,Math.max(1,Math.floor((M.dayNo(now)-M.dayNo(state.start))/7)+1));
-const navs=[['today','sun','今日练习'],['library','books','语块库'],['talk','mic','开口练习'],['plan','plan','四周计划']];
+const navs=steps.map((k,i)=>[k,modes4[i][1],modes4[i][0]]);
 function header(){
   $('#top').innerHTML=`<div class="wrap navrow">
-  <button class="brand" data-act="nav" data-id="today">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
-  <nav>${navs.map(([id,icon,name])=>button('nav',icon,name,page===id?'active':'',`data-id="${id}" ${page===id?'aria-current="page"':''}`)).join('')}</nav>
-  <div class="tools">${ib('favorites','save','我的收藏')}${ib('guide','help','使用指南与数据备份')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
+  <button class="brand" data-act="nav" data-id="listen">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
+  <nav>${navs.map(([id,icon,name])=>button('nav',icon,name,activeSkill()===id?'active':'',`data-id="${id}" ${activeSkill()===id?'aria-current="page"':''}`)).join('')}</nav>
+  <div class="tools">${ib('nav','books','语块库','data-id="library"')}${ib('nav','plan','四周计划','data-id="plan"')}${ib('guide','help','使用指南与数据备份')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
 }
 function title(text,aside='',sub=''){
   return `<div class="page-title"><div class="title-line"><h1>${text}</h1>${sub?'<span>'+sub+'</span>':''}</div>${aside}</div>`;
 }
 function render(scroll=false){
   header();
-  $('#main').innerHTML=`<div class="wrap">${({today:home,library:library,talk:talk,plan:plan})[page]()}</div>`;
-  if(scroll)window.scrollTo(0,0);Media.paint();tick();
+  $('#main').innerHTML=`<div class="wrap">${({listen,today:home,library,talk,plan,read:reader,write:writer,retell})[page]()}</div>`;
+  if(scroll)window.scrollTo(0,0);Media.paint();StoryPlayer.paint();tick();
 }
 function go(next){
   if(Media.busy())return;
+  finishReading();resetLocal();
+  if(steps.includes(next)||['talk','retell'].includes(next)){day().screen=next;save()}
   Media.stop(true);page=next;render(true);
 }
 function art(c){
@@ -184,10 +196,10 @@ function shadow(c){
 function home(){
   const c=curr();
   const allDone=tasks().every(id=>done().includes(id));
-  return title('今日练习',`<button class="streak" data-act="nav" data-id="plan">${ico('fire',21)}连续学习 <strong>${streak()}</strong> 天</button>`,dateLabel(new Date()))+
+  return speakingMenu()+
     `${allDone?`<div class="success">${ico('check')}今天的语块都练过了，试着把它们串成一段话。${button('nav','','去开口练习 '+ico('next',16),'link','data-id="talk"')}</div>`:''}
     <div class="layout">
-      <div class="card lesson">${hero(c)}<section id="builder">${builder(c)}</section></div>
+      <div class="card lesson">${hero(c)}<section id="builder">${builder(c)}</section><div class="oral-footer">${button('review-one','redo','回想这个语块','link blue','data-id="'+c.id+'"')}${button('nav','', '去限时复述 '+ico('next',16),'link blue','data-id="retell"')}${button('nav','', '进入阅读 '+ico('next',16),'link blue','data-id="read"')}</div></div>
       <aside>${daily()}${shadow(c)}
       <button class="talk-promo" data-act="nav" data-id="talk"><span class="promo-icon">${ico('mic',23)}</span><span><b>10 分钟自言自语</b><small>把今天的语块用进生活里</small></span>${ico('right',19)}</button>
       </aside>
@@ -233,9 +245,10 @@ function talk(){
   const [name,secs,desc]=modes[talkMode],key=now+'-'+talkMode;
   const ids=talkMode===2?[...new Set([...Object.keys(state.entries).filter(id=>entry(id).made.length||entry(id).personal.length),...Object.values(state.days).flatMap(d=>d.done),...tasks(),...state.favorites])].filter(id=>byId(id)).slice(-20):tasks();
   const memory=state.talk[key]||{text:'',used:[]};
-  return title('开口练习',button('history','clock','过往录音','secondary'))+
+  return speakingMenu()+
   `<div class="talk-layout">
     <section class="card studio">
+      <div class="flex"><h2>自由独白</h2>${button('history','clock','过往录音','link blue')}</div>
       <div class="tabs">${modes.map(([s],i)=>button('mode','',s,talkMode===i?'on':'','data-id="'+i+'"')).join('')}</div>
       <div class="studio-top"><div class="studio-art art friends"></div><div><small>今天聊什么</small>
       <h2>${esc(memory.topic||prompts[promptIndex])}</h2>${button('prompt','shuffle','换个话题','link blue')}${ib('topic','pen','自定话题','','mini')}</div></div>
@@ -255,10 +268,10 @@ function talk(){
   </div>`;
 }
 const weeks=[
-  ['分类建库','从熟悉的画面出发','按情绪、社交、职场和日常收集。每天选 2–3 个语块，给每个语块换词造 3 句。','today','换词练习'],
-  ['声音绑定','听清语块怎么连起来','用 0.8 倍速听 10–15 秒，跟着模仿连读和重音。试着用 The thing is, … 开头解释一件事。','shadow','去跟读'],
-  ['每日微输出','让今天的语块出现在生活里','通勤或洗漱时自言自语 10 分钟。睡前录 3 分钟，回听今天学到的表达。','talk','自言自语'],
-  ['复盘重组','给自己一分钟讲个故事','选一个日常话题，把本月积累的 20 个语块放在手边，试着把它们串成一分钟独白。','monologue','即兴独白']
+  ['分类建库','从熟悉的画面出发','先听懂谁在做什么。每天挑 2–3 组想用的表达，给它们配上自己的场景。从中选一组，换词说出 3 句。','today','换词练习'],
+  ['声音绑定','找出总漏听的几个词','选出故事大意，逐句听写。听不清时降到 0.8 倍速，对照原文模仿连读和重音。隔天重听错句。','listen','逐句精听'],
+  ['每日微输出','读完故事，写给一个人','通读后找出支持答案的句子，用一句英文概括。借用一个语块写条消息，补上具体细节，再读给自己听。','write','去写一条消息'],
+  ['复盘重组','同一件事，越讲越顺','分三轮复述，逐轮缩短时间，回听第一轮和末轮。周末从本月积累的 20 组中选几组，串成一分钟即兴独白。','retell','限时复述']
 ];
 function plan(){
   const dayNum=M.dayNo(now)-M.dayNo(state.start)+1;
@@ -266,14 +279,15 @@ function plan(){
   const total=Object.values(state.entries).reduce((n,e)=>n+e.made.length+e.personal.length,0);
   return title('四周计划',button('guide','help','使用指南与备份','secondary'),'第 '+dayNum+' 天')+
   `<section class="card stats">${[['连续学习',streak(),'天'],['完成语块',learned.size,'组'],['造句记录',total,'句'],['录音',Array.from(Media.files.keys()).filter(k=>!k.startsWith('clip-')).length,'段']].map(([s,n,u])=>`<div><span>${s}</span><b>${n}</b> ${u}</div>`).join('')}</section>
+  ${skillsProgress()}
   <div class="week-grid">${weeks.map(([name,goal,detail,target,act],i)=>{
     const block=Array.from({length:7},(_,d)=>new Date((M.dayNo(state.start)+i*7+d)*86400000).toISOString().slice(0,10));
     const active=block.includes(now);
     return `<section class="card week ${active?'current':''}"><div class="flex"><span class="blue">第 ${i+1} 周 · ${name}</span>${active?'<span class="this-week">本周</span>':''}</div>
     <h2>${goal}</h2><p>${detail}</p>
-    <div class="dates">${block.map(k=>`<div title="${k}" class="${now===k?'present':''} ${state.days[k]?.done.length?'checked':''}"><small>${+k.slice(5,7)}/${+k.slice(-2)}</small>${state.days[k]?.done.length?ico('check',16):'<i></i>'}</div>`).join('')}</div>
+    <div class="dates">${block.map(k=>`<div title="${k}" class="${now===k?'present':''} ${hasActivity(state.days[k])?'checked':''}"><small>${+k.slice(5,7)}/${+k.slice(-2)}</small>${hasActivity(state.days[k])?ico('check',16):'<i></i>'}</div>`).join('')}</div>
     ${button('week','',act+ico('next',17),'link blue','data-id="'+target+'"')}</section>`;
-  }).join('')}</div><div class="flex history"><span>每天完成一组造句后点「完成本组」，当天就会点亮。</span>${button('journal','book','查看造句本','secondary')}</div>`;
+  }).join('')}</div><div class="flex history"><span>完成任一项练习或复习，就能点亮当天。</span><div class="actions">${button('portfolio','pen','我的作品','secondary')}${button('journal','book','造句本','secondary')}${button('catalog','list','课程目录','primary')}</div></div>`;
 }
 function sayLater(text){setTimeout(()=>toast(text),80)}
 const dlg=$('#modal');
@@ -298,15 +312,19 @@ function showNotes(all=false){
   }).join('')+(!ids.length||(!all&&!(entry().made.length+entry().personal.length))?'<p>还没记下句子。先试着换一个词，再大声说一遍。</p>':'')+(all?'':button('write','pen','自己造句','primary wide')));
 }
 function guide(){
-  modal('怎么用拾句',`<div class="guide"><h3>先记一整块，再找哪里能换</h3>
+  modal('怎么用拾句',`<div class="guide"><h3>用一个场景练听说读写</h3>
+    <p>听完先选大意，再听写三句。口语完成一组换词造句，或把故事讲三遍。阅读带着两个问题回原文找证据。最后写一条消息，核对、修改并存入作品集。四项可自由切换。</p>
+    <div class="actions">${button('catalog','books','选择课程','link blue')}${button('methods','book','方法与开源来源','link blue')}${button('due-list','plan','复习安排','link blue')}</div>
+    <h3>先记一整块，再找哪里能换</h3>
     <p>朋友拿起账单，你想请客。先说 <b>It's on me.</b> 然后问自己，换成饮料呢？如果是公司请晚饭呢？</p>
     <div class="example" lang="en"><span class="ink0">Drinks are</span> on <span class="ink1">me</span>.<br><span class="ink0">Dinner's</span> on <span class="ink1">the company</span>.</div>
     <p>两句都留下了 on。前面是付钱的项目和相应的 is 或 are，后面是买单的人。这就是下一次能用的句型。</p>
-    <h3>每天 15 分钟</h3><ol>
-    <li>从熟悉的场景里选 2–3 组。优先选单词都懂、连在一起却想不到的表达。点场景旁的笔，写下自己的触发画面。</li>
-    <li>慢速听一小段，再开口模仿。内置示范为英文合成音，也能导入一段自己有权使用的原声。</li>
-    <li>点「找替换处」，比较两句，最后只看中文说英语。再给每组一分钟，点选词块或点加号自填，把新句子说出口再记下。自己写的句子由你判断是否贴切。完成三句后点「完成本组」。</li>
-    <li>把剩下的时间交给开口练习，试着讲自己的故事。</li></ol>
+    <h3>试试每天 15 分钟</h3><ol>
+    <li>听 3 分钟。盲听一遍选主旨，再听写关键句。漏听的词会标绿，错句会留下来，等你回到错句本独立听写。</li>
+    <li>说 4 分钟。用 0.8 倍速跟读，点「找替换处」比较两句话。把新句子说出口再记下，记满三句点「完成本组」。也可以把同一故事讲三遍。</li>
+    <li>读 3 分钟。先通读，再回原文找证据。选中想用的表达就能收录。写下一句概括，写作时可以调出来。</li>
+    <li>写 5 分钟。挑一个语块写进自己的消息，比较初稿和改稿，保存到作品集。隔一段时间只看中文回想，用实际难度安排复习。</li></ol>
+    <p>时间按需要调整。四周计划会记录练习日，课程目录能回到之前的进度。</p>
     <h3>数据保存在本机</h3><p>请用同一浏览器、同一文件路径打开。清除站点数据或使用隐私窗口可能丢失进度。备份包含文字、收藏和进度，录音请单独下载。内置音频可离线使用，自填内容的朗读需要本机英文语音。</p>
     <div class="actions">${button('export','download','导出学习数据','primary')}${button('restore','upload','恢复备份','secondary')}</div>
   </div>`);
@@ -381,7 +399,7 @@ function custom(f){
   if(!M.valid(c))throw Error('请补全语块内容。');
   state.own.unshift(c);
   if(f.personal && M.norm(f.personal)!==M.norm(originals(c).en))entry(c.id).personal.push({en:f.personal,zh:'',date:now});
-  close();select(c.id);page='today';render(true);toast('已收录到语块库。点选项旁的加号，可以随时补充替换词。');
+  close();select(c.id);go('today');toast('已收录到语块库。点选项旁的加号，可以随时补充替换词。');
 }
 function swapDialog(id){
   const slots=tasks().filter(k=>!done().includes(k)&&k!==id);
@@ -426,6 +444,7 @@ function toggleTime(clock){
   else {clock.left=clock.left||clock.total;clock.end=Date.now()+clock.left*1000}
 }
 function tick(){
+  skillTick();
   const t=updateTime(countdown),s=updateTime(talkClock);
   const timer=$('.timer');
   if(timer&&(countdown.end||t))timer.innerHTML=ico('timer',18)+(t?'再来 1 分钟':fmt(countdown.left)+' 暂停');
@@ -453,8 +472,10 @@ function validate(v){
   const validList=x=>Array.isArray(x)&&x.every(known);
   const phrase=p=>record(p)&&typeof p.word==='string'&&typeof p.cn==='string';
   const sentence=p=>record(p)&&typeof p.en==='string'&&typeof p.zh==='string';
-  return validList(v.favorites)&&[.6,.8,1,1.2].includes(v.rate)&&record(v.days)&&record(v.talk)&&record(v.entries)
+  return Coach.verify(v.learn)&&Object.keys(v.learn?.cards||{}).every(known)&&validList(v.favorites)&&[.6,.8,1,1.2].includes(v.rate)&&record(v.days)&&record(v.talk)&&record(v.entries)
     && Object.entries(v.days).every(([k,d])=>date(k)&&known(d.active)&&validList(d.queue)&&d.queue.length===3&&validList(d.done)&&record(d.practice)
+      &&(d.unit===undefined||Number.isInteger(d.unit)&&!!stories[d.unit])&&(d.work===undefined||Array.isArray(d.work)&&d.work.every(w=>steps.includes(w)))&&(d.reviewed===undefined||validList(d.reviewed))
+      &&(d.visited===undefined||Array.isArray(d.visited)&&d.visited.every(n=>Number.isInteger(n)&&!!stories[n]))
       && Object.entries(d.practice).every(([id,a])=>known(id)&&Array.isArray(a)&&a.length===[...bank,...v.own].find(c=>c.id===id).slots.length&&a.every(phrase)))
     && Object.entries(v.entries).every(([id,e])=>known(id)&&record(e)&&Array.isArray(e.made)&&e.made.every(sentence)&&Array.isArray(e.personal)&&e.personal.every(sentence)&&typeof e.anchor==='string'&&Array.isArray(e.extra)&&e.extra.every(a=>!a||Array.isArray(a)&&a.every(phrase)))
     && Object.entries(v.talk).every(([k,t])=>/^\d{4}-\d\d-\d\d-[012]$/.test(k)&&validList(t.used)&&typeof t.text==='string');
@@ -495,12 +516,13 @@ dlg.addEventListener('submit',async ev=>{
       case 'restore':{
         if(f.file.size>10000000)throw Error('备份过大，请检查文件。');
         const next=JSON.parse(await f.file.text());if(!validate(next))throw Error('这不是有效的拾句学习备份。');
-        state=next;begin();close();go('today');toast('已恢复学习数据。');break;
+        state=next;begin();close();go(page);toast('已恢复学习数据。');break;
       }
     }
   }catch(e){fail(e)}
 });
 document.addEventListener('input',ev=>{
+  skillInput(ev.target);
   if(ev.target.id==='query'){lib.query=ev.target.value;refreshLibrary()}
   if(ev.target.id==='talk-note'||ev.target.closest('.used'))saveTalk();
 });
@@ -520,6 +542,8 @@ document.addEventListener('change',async ev=>{
 });
 function seek(wave,p){Media.seek(curr(),state.rate,isLoop,Math.min(1,Math.max(0,p)))}
 document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='error-input'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$('[data-act="check-error"]').click();return}
+  if(ev.target.id==='dictate'&&ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('[data-act="check-dict"]').click();return}
   if(ev.target.matches('.wave')&&['ArrowRight','ArrowLeft'].includes(ev.key)){
     ev.preventDefault();seek(ev.target,(+ev.target.getAttribute('aria-valuenow')+(ev.key==='ArrowRight'?5:-5))/100);
   }
@@ -538,7 +562,12 @@ document.addEventListener('click',async ev=>{
     switch(act){
       case 'close':close();break;
       case 'nav':if(dlg.open)close();go(id);break;
-      case 'study':select(id);go('today');break;
+      case 'study':{
+        if(dlg.open)close();
+        const source=stories.find(s=>s.ids.includes(id));
+        if(source&&page==='library'&&source.id!==day().unit)switchLesson(source.id);
+        select(id);go('today');break;
+      }
       case 'new':addDialog();break;
       case 'contrast':Media.stop();discover.start(c);break;
       case 'contrast-pick':discover.choose(b);break;
@@ -577,6 +606,7 @@ document.addEventListener('click',async ev=>{
       case 'finish':{
         if(todaysLines(entry()).length<3)break;
         if(!done().includes(current))done().push(current);
+        if(unit().ids.includes(current)||tasks().includes(current))complete('today');
         let next=tasks().find(k=>!done().includes(k));
         if(!next&&tasks().every(k=>done().includes(k))&&b.textContent.includes('下一组')){go('talk');break}
         if(next)select(next);
@@ -632,7 +662,7 @@ document.addEventListener('click',async ev=>{
         const recordings=[...Media.files.entries()].filter(([k])=>k.startsWith('talk-')).sort((a,b)=>b[1].when-a[1].when);
         modal('过往独白',recordings.map(([k,v])=>`<div class="saved-row"><div>${k.slice(5,-2)} · ${modes[+k.slice(-1)][0]}<small>${fmt(v.seconds)}</small></div>${ib('replay','play','回听','data-key="'+k+'"')}<a class="icon" href="${Media.urls.get(k)}" download="${k}.${v.blob.type.includes('mp4')?'m4a':'webm'}" title="下载">${ico('download',17)}</a></div>`).join('')||'<p>录完第一段独白后，就可以在这里回听。</p>');break;
       }
-      case 'week':if(id==='talk'||id==='monologue')setMode(id==='talk'?0:2);else{go('today');if(id==='shadow')$('.shadow').scrollIntoView({block:'center',behavior:'smooth'})}break;
+      case 'week':go(id);break;
       case 'export':backup();break;
       case 'restore':modal('从备份恢复',form('restore','<p>这会用备份中的文字和进度替换当前学习数据。录音不受影响。</p><input name="file" type="file" accept=".json" required>','确认恢复'));break;
       case 'bracket':{
@@ -643,6 +673,7 @@ document.addEventListener('click',async ev=>{
       }
       case 'suggest':$('.error').textContent=suggest(b.form.elements.en);break;
       case 'demo':delete b.form.dataset.reversed;Object.entries({en:"I'm looking for [a charger].",zh:'我在找[充电器]。',cue:'手机快没电了，向店员求助。',first:'a gift=一份礼物 / a notebook=一本笔记本 / a map=一张地图',second:''}).forEach(([k,v])=>b.form.elements[k].value=v);break;
+      default:skillAction(b);
     }
   }catch(e){fail(e)}
 });
@@ -650,5 +681,6 @@ begin();render();
 Media.init().then(()=>{if(page==='today'&&!dlg.open&&!Media.busy()){$('.shadow').outerHTML=shadow(curr());Media.paint()}else refreshRecorders()});
 setInterval(tick,250);
 document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)finishReading();
   if(!document.hidden&&today()!==now&&!dlg.open&&!Media.busy()){begin();render(true)}
 });

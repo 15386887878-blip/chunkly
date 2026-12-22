@@ -41,6 +41,7 @@ const Media = (() => {
     });
   }
   function stop(clear=false){
+    StoryPlayer.pause(clear);
     epoch++; series=false;speakingId=null;
     if(playing){
       const a=playing; playing=null; a.pause(); a.oncancel?.();
