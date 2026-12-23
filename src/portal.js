@@ -96,7 +96,7 @@ const Portal=(()=>{
     }).then(()=>{ready=true;refresh()}).catch(()=>{warning='浏览器未能缓存应用，请检查网络和网站存储权限。';refresh()});
   }
   function installPanel(){
-    if(!Edition.web)return `<p>在手机上扫码，或打开下方网址，再添加到主屏幕。网页版和这份本地文件各自保存进度。</p><a class="primary portal-open" href="${Edition.url}" target="_blank" rel="noopener noreferrer">打开网页版 ${ico('right',16)}</a>`;
+    if(!Edition.web)return `<p>在手机上扫码，或打开下方网址，再添加到主屏幕。配对后可自动同步学习进度。</p><a class="primary portal-open" href="${Edition.url}" target="_blank" rel="noopener noreferrer">打开网页版 ${ico('right',16)}</a>`;
     if(standalone())return `<p class="portal-done">${ico('check',17)} 正在使用独立应用模式</p>`;
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
     const android=/Android/.test(navigator.userAgent);
@@ -125,7 +125,8 @@ const Portal=(()=>{
       <a id="portal-link" target="_blank" rel="noopener noreferrer" href="${Edition.url}">${Edition.url}</a>
       <section><h3>${ico('device',18)} 安装到桌面或主屏幕</h3><div id="app-install">${installPanel()}</div></section>
       ${Edition.web?`<section id="app-download" aria-live="polite">${panel()}</section>`:''}
-      <section><h3>换设备继续学</h3><p>在旧设备导出备份，传到新设备后恢复。请先备份新设备上的已有记录。录音单独下载，进度不会自动同步。</p>
+      ${Pair.badge()}
+      <section><h3>手动备份</h3><p>在旧设备导出备份，传到新设备后恢复。请先备份新设备上的已有记录。录音请单独下载。</p>
         <div class="actions">${button('export','download','导出进度','link blue')}${button('restore','upload','恢复备份','link blue')}${button('guide','help','使用指南','link blue')}</div></section>
       <div class="portal-footer"><a target="_blank" rel="noopener noreferrer" href="${Edition.repo}">GitHub 项目</a>${button('ai-help','target','了解批改与发音功能','link blue')}</div>
     </div>`);

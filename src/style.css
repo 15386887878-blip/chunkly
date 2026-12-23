@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,h3,p{margin:0}
-body{min-width:320px}
+body{min-width:min(100%,320px)}
 button,a,input,textarea,select{font:inherit;color:inherit}
 input,textarea,select{max-width:100%;background:white}
 button,select,summary,a,[role=slider]{cursor:pointer;-webkit-tap-highlight-color:transparent}

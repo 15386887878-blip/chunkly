@@ -1,7 +1,7 @@
 'use strict';
 // Every release has an immutable shell. Existing tabs finish using their original version.
 const PREFIX='chunkly-shell-'+self.registration.scope+'-';
-const CURRENT=PREFIX+'f9bc68acd86f86be';
+const CURRENT=PREFIX+'8d80ae0d969001c1';
 const url=key=>new URL(key,self.registration.scope).href;
 const files=["index.html","manifest.webmanifest","icon-192.png","icon-512.png","maskable.png","apple-touch-icon.png","cafe.webp","scenes.webp","share.png","CMUDICT_LICENSE.txt"].map(url);
 self.addEventListener('install',event=>{

@@ -354,7 +354,8 @@ function writer(){
     ${revising?`<details class="draft-old"><summary>查看保留的初稿</summary><p lang="en">${esc(p.draft)}</p></details>`:''}
     <label class="field">${revising?'修改稿':'初稿'}<textarea id="composition" rows="6" spellcheck="true" lang="en" maxlength="3500" placeholder="Write in English…">${esc(text)}</textarea></label>
     <div class="flex post-editor"><small><b id="word-count">${Coach.words(text).length}</b> 词 · 自动保存</small>
-      <div class="actions">${button('analyse','check',revising?'再次自查':'快速自查','secondary')}${button('ai-write','pen',Edition.web?'逐句检查':'AI 批改','primary',Tutor.writingBusy()?'disabled':'')}</div></div>
+      <div class="actions">${button('analyse','check',revising?'再次自查':'快速自查','secondary')}${button('ai-write','pen',Pair.ready('writing')?'AI 批改':'逐句检查','primary',Tutor.writingBusy()?'disabled':'')}</div></div>
+    ${Pair.badge()}
     <div id="ai-edits" aria-live="polite">${Tutor.writePanel(p)}</div>
     ${revising?`<div id="diagnostics">${diagnostics(text)}</div>
       <details class="model-letter"><summary>看一篇参考范文</summary><p lang="en">${esc(s.example)}</p><p>和你的稿子比一比，挑一个能用到自己生活里的表达。</p></details>
@@ -377,7 +378,7 @@ function portfolio(){
 
 
 function speakingMenu(){
-  return `<div class="oral-heading"><div class="tabs">${[['today','换词跟读'],['score',Edition.web?'跟读分析':'发音评分'],['retell','限时复述'],['talk','自由独白']].map(([k,label])=>button('nav','',label,page===k?'on':'','data-id="'+k+'"')).join('')}</div>
+  return `<div class="oral-heading"><div class="tabs">${[['today','换词跟读'],['score',Pair.ready('speech')?'发音评分':'跟读分析'],['retell','限时复述'],['talk','自由独白']].map(([k,label])=>button('nav','',label,page===k?'on':'','data-id="'+k+'"')).join('')}</div>
     ${button('catalog','list',no(unit().id)+' · '+unit().title+ico('down',15),'link blue')}</div>`;
 }
 const durations=()=>progress().full?[240,180,120]:[60,45,30];

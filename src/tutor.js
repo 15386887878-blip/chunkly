@@ -1,4 +1,4 @@
-/* Local-first AI panels. Only explicit user actions send a request, always to loopback. */
+/* Only the local host reads a session key or contacts loopback. */
 const Tutor=(()=>{
   const ORIGIN='http://127.0.0.1:48681';
   const offline='本机 AI 未连接。请双击项目里的「启动拾句AI.cmd」，然后重试。';
@@ -21,7 +21,7 @@ const Tutor=(()=>{
     return linking;
   }
   async function request(name,input,ref=''){
-    if(Edition.web)throw Error('随身版不连接本机服务。');
+    if(Edition.web)return Pair.request(name,input,ref);
     const key=await session(),controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),name==='status'||name==='quit'?3000:320000);
     let res;
@@ -36,6 +36,17 @@ const Tutor=(()=>{
       if(err.name==='AbortError')throw Error('本次分析超时，请稍后重试。');
       throw res?err:Error(offline);
     }finally{clearTimeout(timeout)}
+  }
+  function relay(data,meta){
+    if(Edition.web)throw Error('只有电脑端可处理请求。');
+    if(meta?.kind==='writing'&&typeof data?.draft==='string'&&data.draft.length<=3500&&typeof data.task==='string'&&data.task.length<=1000){
+      return request('writing',{draft:data.draft,task:data.task});
+    }
+    if(meta?.kind==='speech'&&data instanceof Uint8Array&&data.byteLength&&!(data.byteLength%2)&&
+      typeof meta.ref==='string'&&meta.ref.length<=200&&data.byteLength<=32000*(meta.ref?25:606)){
+      return request('speech',data,meta.ref);
+    }
+    throw Error('仅支持作文和指定格式的录音，请检查内容长度。');
   }
   const helpButton=()=>button('ai-help','help',Edition.web?'功能说明':'本机 AI 说明','link blue');
   const loading=message=>`<div class="ai-loading" role="status"><i></i><span>${esc(message)}</span></div>`;
@@ -62,6 +73,7 @@ const Tutor=(()=>{
   const currentText=p=>p.editing?p.revision:p.draft;
   const writeJobs=new WeakSet(),writeErrors=new WeakMap();
   const writingBusy=()=>writeJobs.has(progress());
+  const anyWriting=()=>Object.values(state.learn.units).some(p=>writeJobs.has(p));
   function validFeedback(a){
     if(!a||typeof a.base!=='string'||a.base.length>3500||!Array.isArray(a.issues)||a.issues.length>6||
        !['task','practice'].every(k=>typeof a[k]==='string'&&a[k].length<=400))return false;
@@ -93,14 +105,14 @@ const Tutor=(()=>{
     return '';
   }
   function writePanel(p){
-    if(writeJobs.has(p))return loading(Edition.web?'正在检查常见搭配和语法…':'Qwen 正在本机逐句检查。首次加载可能需要几十秒，期间可以继续学习。');
+    if(writeJobs.has(p))return loading(Edition.web?'配对电脑正在逐句批改，请保持两端在线…':'Qwen 正在本机逐句检查。首次加载可能需要几十秒，期间可以继续学习。');
     const a=p.ai,err=writeErrors.get(p);
     const status=err?warning(err):'';
-    if(!a)return status+`<div class="ai-note"><span>${ico('target',15)}${Edition.web?'用本地规则标出常见语法和搭配问题':'逐句找问题，给出改法和中文解释'}</span>${helpButton()}</div>`;
+    if(!a)return status+`<div class="ai-note"><span>${ico('target',15)}${!Pair.ready('writing')?'用本地规则标出常见语法和搭配问题':Edition.web?'将任务和正文发给配对电脑，逐句批改并解释':'逐句找问题，给出改法和中文解释'}</span>${helpButton()}</div>`;
     if(currentText(p)!==rebuilt(a))return status+`<div class="ai-note ai-old"><span>正文已改动，请重新批改。上次建议已暂停。</span>${helpButton()}</div>`;
     const left=a.issues.filter(x=>!x.accept).length;
     return status+`<section class="review-sheet">
-      <div class="flex"><h3>${ico('pen',17)}${a.rules?'逐句检查':'逐句批改'}</h3><small>${a.rules?'本地规则':'Qwen3 · 本机'}</small></div>
+      <div class="flex"><h3>${ico('pen',17)}${a.rules?'逐句检查':'逐句批改'}</h3><small>${a.rules?'本地规则':'Qwen3 · 电脑'}</small></div>
       <p class="task-note"><b>核对任务</b>　${esc(a.task)}</p>
       ${a.issues.length?`<div class="ai-count">${left?'还有 '+left+' 处建议待看':'已采纳全部建议，可以再检查一次'}</div>`:
         '<p class="ai-count">这次没有定位到明确需要修改的片段。再核对一遍时态和任务要求。</p>'}
@@ -139,9 +151,10 @@ const Tutor=(()=>{
     if(!/[A-Za-z]/.test(base)){toast('先写下一两句英文。');$('#composition').focus();return}
     writeJobs.add(p);writeErrors.delete(p);refreshWrite();focusPart('#ai-edits');
     try{
-      const reply=Edition.web?Pocket.review(base,task):await request('writing',{task,draft:base});
+      const rules=!Pair.ready('writing');
+      const reply=rules?Pocket.review(base,task):await request('writing',{task,draft:base});
       if(currentText(p)!==base)throw Error('批改期间正文有改动。已保留最新内容，请重新批改。');
-      const result={base,rules:!!Edition.web,task:reply.task,practice:reply.practice,skipped:!!reply.skipped,issues:reply.issues.map(x=>({...x,accept:false}))};
+      const result={base,rules,task:reply.task,practice:reply.practice,skipped:!!reply.skipped,issues:reply.issues.map(x=>({...x,accept:false}))};
       if(!validFeedback(result))throw Error('反馈没有和原文对齐。请重新批改。');
       if(!p.editing){p.editing=true;p.revision=base}
       p.ai=result;save();
@@ -179,8 +192,8 @@ const Tutor=(()=>{
   const echoKey=()=>'echo-'+current;
   const selectedTake=()=>source==='demo'?trial:source==='upload'?picked:Media.files.get(source==='echo'?echoKey():takeKey());
   const isFree=key=>key.startsWith('talk-')||key.startsWith('retell-');
-  const recordActions=key=>isFree(key)?button('ai-free','target',Edition.web?'分析录音节奏':'AI 录音点评','link blue score-link','data-key="'+key+'"'):
-    key.startsWith('echo-')?button('ai-echo','headset',Edition.web?'分析跟读录音':'用跟读录音评分','link blue score-link'):'';
+  const recordActions=key=>isFree(key)?button('ai-free','target',!Pair.ready('speech')?'分析录音节奏':Edition.web?'发至电脑点评':'AI 录音点评','link blue score-link','data-key="'+key+'"'):
+    key.startsWith('echo-')?button('ai-echo','headset',!Pair.ready('speech')?'分析跟读录音':'用跟读录音评分','link blue score-link'):'';
   function recordInfo(key){
     if(!key.startsWith('pron-'))return {};
     const reference=promptText(),old=Media.files.get(key);
@@ -199,8 +212,8 @@ const Tutor=(()=>{
     const c=curr(),text=promptText(),zh=mode==='variant'?M.sentence(c,values).zh:originals(c).zh;
     return speakingMenu()+`<div class="layout skills-layout"><div class="card lesson stage voice-studio">
       <div class="skill-pad">
-        <div class="flex"><h2>${ico('target',21)}${Edition.web?'跟读节奏分析':'跟读发音评分'}</h2>${helpButton()}</div>
-        <p class="assignment">先听一遍，再单独读出这句话。${Edition.web?'对照示范节奏，点开单词练习口型。':'评分后可以点每个词，回听自己的发音。'}</p>
+        <div class="flex"><h2>${ico('target',21)}${!Pair.ready('speech')?'跟读节奏分析':'跟读发音评分'}</h2>${helpButton()}</div>
+        <p class="assignment">先听一遍，再单独读出这句话。${!Pair.ready('speech')?'对照示范节奏，点开单词练习口型。':'评分后可以点每个词，回听自己的发音。'}</p>
         <div class="score-switch">${[['original','原句'],['variant','换词句'],['custom','自己写一句']].map(([id,label])=>button('ai-mode','',label,id===mode?'on':'','aria-pressed="'+(id===mode)+'" data-id="'+id+'"')).join('')}</div>
         <section class="voice-target">
           ${mode==='custom'?`<label class="field">目标句 · 最多 25 词<input id="pron-ref" lang="en" maxlength="200" autocomplete="off" placeholder="Write one sentence to read aloud." value="${esc(custom)}"></label>`:
@@ -208,15 +221,21 @@ const Tutor=(()=>{
           <div class="voice-controls">${button('ai-listen','audio','听示范','link blue','data-id="1"')}${button('ai-listen','play','0.8× 慢速','link blue','data-id="0.8"')}
           ${button('nav','swap','回去换词','link','data-id="today"')}</div>
         </section>
+        ${Pair.badge()}
         <div id="voice-box">${voiceBox()}</div>
+        ${lastScore()}
         <div id="pron-feedback" aria-live="polite">${voicePanel()}</div>
       </div></div>${sideBar()}</div>`;
+  }
+  function lastScore(){
+    const v=progress().voice;
+    return v?`<p class="score-history">本课上次评分 · ${esc(v.date)}　<b>${esc(v.score)} 分</b><br><span lang="en">${esc(v.target)}</span>${v.word?'　建议再练 '+esc(v.word):''}</p>`:'';
   }
   function voiceBox(){
     const text=promptText(),key=takeKey(),row=selectedTake();
     const other=source!=='mic';
     const wrong=row?.reference&&row.reference!==text;
-    const caption={demo:Edition.web?'内置示范音 · 不计入进度':'示范音试评 · 不计入你的成绩',upload:'已选本机音频',echo:'使用上次跟读录音'}[source];
+    const caption={demo:!Pair.ready('speech')?'内置示范音 · 不计入进度':'示范音试评 · 不计入你的成绩',upload:'已选本机音频',echo:'使用上次跟读录音'}[source];
     const locked=!!pending;
     return `<div class="capture">
       <div class="flex"><b>${other?caption:'我的录音'}</b>${other?button('ai-mic','mic','切回录音','link blue'):'<small>最多 20 秒</small>'}</div>
@@ -226,10 +245,10 @@ const Tutor=(()=>{
       <div class="capture-foot">
         <div>${button('ai-file','upload','选音频','link blue')}<input type="file" id="pron-file" accept="audio/*,.m4a,.wav,.webm,.mp3" hidden>
           ${Media.files.has(echoKey())?button('ai-echo','','用跟读录音','link blue'):''}
-          ${Object.hasOwn(VOICE.words,text)&&source!=='demo'?button('ai-demo','',Edition.web?'用示范音体验':'用示范音试评','link blue'):''}</div>
-        ${button('ai-score','target',Edition.web?(row?.assessment?'重新分析':'分析节奏'):row?.assessment?.target===text.replace(/[’‘]/g,"'")?'重新评分':'开始评分','primary',!row||wrong||locked?'disabled':'')}
+          ${Object.hasOwn(VOICE.words,text)&&source!=='demo'?button('ai-demo','',!Pair.ready('speech')?'用示范音体验':'用示范音试评','link blue'):''}</div>
+        ${button('ai-score','target',!Pair.ready('speech')?(row?.assessment?'重新分析':'分析节奏'):row?.assessment?.target===text.replace(/[’‘]/g,"'")?'重新评分':'开始评分','primary',!row||wrong||locked?'disabled':'')}
       </div>
-      <small>${source==='upload'?'导入的声音只用于本次分析，不覆盖已有录音。':Edition.web?'录音在本设备分析，建议在安静处跟读。':'本机 OpenGOP 分析 · 请在安静处录制，避免把示范音一起录进去。'}</small>
+      <small>${source==='upload'?'导入的声音只用于本次分析，不覆盖已有录音。':!Pair.ready('speech')?'录音在本设备分析，建议在安静处跟读。':Edition.web?'点评分将本段声音和目标句发送至配对电脑，由 OpenGOP 分析。':'本机 OpenGOP 分析 · 请在安静处录制，避免把示范音一起录进去。'}</small>
     </div>`;
   }
   function refreshVoice(){
@@ -244,7 +263,7 @@ const Tutor=(()=>{
     refreshVoice();
   }
   function voicePanel(){
-    if(pending)return loading(Edition.web?'正在分析录音节奏…':'正在本机分析发音，请稍候…');
+    if(pending)return loading(!Pair.ready('speech')?'正在分析录音节奏…':Edition.web?'配对电脑正在分析发音，请保持两端在线…':'正在本机分析发音，请稍候…');
     if(scoreError)return warning(scoreError);
     const row=selectedTake();
     if(!row?.assessment||row.assessment.target!==promptText().replace(/[’‘]/g,"'"))return '';
@@ -342,7 +361,7 @@ const Tutor=(()=>{
     if(b.isConnected)await Media.playSample(wavBlob(pcm.subarray(from,to)),b);
   }
   function freeReport(row,key){
-    return report(row)+button('ai-regrade','redo','重新分析这段录音','link blue wide','data-key="'+key+'"');
+    return report(row)+button('ai-regrade','redo',Edition.web&&Pair.ready('speech')?'发至电脑重新分析':'重新分析这段录音','link blue wide','data-key="'+key+'"');
   }
   async function assess(key='',again=false){
     if(pending){toast('正在处理上一段录音。');return}
@@ -351,14 +370,14 @@ const Tutor=(()=>{
     if(!free&&!/[A-Za-z]/.test(ref)){toast('请先写下要读的英文句子。');return}
     if(!free&&row.reference&&row.reference!==ref){toast('请重新录制当前句子。');return}
     const storeKey=free?key:source==='mic'?takeKey():'';
-    const demo=!free&&source==='demo';
+    const demo=!free&&source==='demo',full=Pair.ready('speech');
     let el;
     Media.stop(true);
     if(free){
       freeTake=row;
       modal('本段录音点评','<div id="speech-check"></div>');
       el=$('#speech-check');
-      if(row.assessment&&!again){el.innerHTML=freeReport(row,key);return}
+      if(row.assessment&&!again&&!(full&&row.assessment.engine==='pace')){el.innerHTML=freeReport(row,key);return}
       el.innerHTML=loading('正在分析整段录音，长录音需要多等一会儿。');
     }
     pending=row;scoreError='';
@@ -366,10 +385,15 @@ const Tutor=(()=>{
     try{
       const raw=await samples(row);
       if(!free&&raw.length>25*16000)throw Error('单句请使用 25 秒内的录音。');
-      const result=Edition.web?await Pocket.speech(raw,ref,samples,demo):await request('speech',raw,ref);
-      if(!Edition.web&&(!result.scores||!Array.isArray(result.words)))throw Error('评分结果不完整，请再试一次。');
+      const result=full?await request('speech',raw,ref):await Pocket.speech(raw,ref,samples,demo);
+      if(full&&!validScore(result))throw Error('评分结果不完整，请再试一次。');
       row.assessment=result;activeWord=-1;
       if(storeKey&&Media.files.get(storeKey)===row)await Media.store(storeKey,row);
+      if(!free&&!demo&&full){
+        const weak=result.words.filter(w=>w.score<80).sort((a,b)=>a.score-b.score)[0];
+        progress(lesson.id).voice={date:now,target:ref,score:result.scores.total,word:weak?.word||''};
+        save();
+      }
       if(!free&&!demo&&unit()===lesson)complete('today');
       if(free&&el.isConnected)el.innerHTML=freeReport(row,key);
     }catch(err){
@@ -384,6 +408,18 @@ const Tutor=(()=>{
         }else refreshVoice();
       }
     }
+  }
+  function validScore(r){
+    const n=x=>Number.isFinite(x)&&x>=0&&x<=100;
+    return r?.scores&&['total','accuracy','fluency','prosody'].every(k=>n(r.scores[k]))&&
+      Array.isArray(r.words)&&r.words.every(w=>typeof w.word==='string'&&w.word.length<=200&&n(w.score)&&Number.isFinite(w.start)&&Number.isFinite(w.end)&&Array.isArray(w.phones)&&w.phones.every(p=>n(p.score)))&&
+      Array.isArray(r.notes)&&Array.isArray(r.pauses)&&r.pauses.every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite));
+  }
+  function refreshLabels(){
+    const control=$('[data-act="ai-write"]');
+    if(control)control.innerHTML=ico('pen',18)+(Pair.ready('writing')?'AI 批改':'逐句检查');
+    if(page==='score')refreshVoice();
+    if(page==='write'&&$('#ai-edits'))refreshWrite();
   }
   function validRef(){
     const t=promptText().trim();
@@ -434,5 +470,6 @@ const Tutor=(()=>{
       case 'ai-phone':$('#sound-cue').innerHTML=soundCue(selectedTake().assessment.words[activeWord].phones[+id]);break;
     }
   }
-  return {action,file,writePanel,writingBusy,speechBusy:()=>!!pending,validFeedback,rebuilt,draftChanged,speaker,recordActions,recordInfo,refreshVoice,finishRecord,updateCustom,validRef,report,wavBlob};
+  return {action,file,writePanel,writingBusy,speechBusy:()=>!!pending,validFeedback,rebuilt,draftChanged,speaker,recordActions,recordInfo,refreshVoice,finishRecord,updateCustom,validRef,report,wavBlob,
+    localStatus:()=>request('status'),relay,anyWriting,refreshLabels,validScore};
 })();

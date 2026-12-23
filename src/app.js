@@ -32,7 +32,7 @@ const groupName=c=>M.topics[c.group];
 const sceneIcon=s=>({'社交':'coffee','职场':'desk','情绪':'heart','日常':'sun'}[s]);
 const fav=(id,cls='')=>ib('favorite','save',state.favorites.includes(id)?'取消收藏':'收藏语块',`data-id="${id}" aria-pressed="${state.favorites.includes(id)}"`,cls+(state.favorites.includes(id)?' marked':''));
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('浏览器无法保存进度，请用「使用指南」里的导出功能备份。')}
+  try{localStorage.setItem(KEY,JSON.stringify(state));Pair.changed()}catch{toast('浏览器无法保存进度，请用「使用指南」里的导出功能备份。')}
 }
 function begin(){
   now=today();
@@ -75,7 +75,7 @@ function header(){
   $('#top').innerHTML=`<div class="wrap navrow">
   <button class="brand" data-act="nav" data-id="listen">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
   <nav>${navs.map(([id,icon,name])=>button('nav',icon,name,activeSkill()===id?'active':'',`data-id="${id}" ${activeSkill()===id?'aria-current="page"':''}`)).join('')}</nav>
-  <div class="tools">${ib('nav','books','语块库','data-id="library"')}${ib('nav','plan','四周计划','data-id="plan"')}${ib('guide','help','使用指南与数据备份')}${button('portal-show','share','<span>安装与分享</span>','portal-trigger','aria-label="安装与分享" title="安装与分享"')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
+  <div class="tools">${ib('nav','books','语块库','data-id="library"')}${ib('nav','plan','四周计划','data-id="plan"')}${ib('pair-open','device','设备配对与同步','data-linked="'+Pair.online()+'"')}${ib('guide','help','使用指南与数据备份')}${button('portal-show','share','<span>安装与分享</span>','portal-trigger','aria-label="安装与分享" title="安装与分享"')}<i></i>${button('new','add','收录语块','primary')}</div></div>`;
 }
 function title(text,aside='',sub=''){
   return `<div class="page-title"><div class="title-line"><h1>${text}</h1>${sub?'<span>'+sub+'</span>':''}</div>${aside}</div>`;
@@ -193,7 +193,7 @@ function shadow(c){
     </div>
     <div class="clip-source">${user?button('remove-audio','redo','恢复示范','link','data-key="clip-'+c.id+'"'):button('script','book','跟读文本','link')}${button('import-audio','upload','导入原声','link')}</div>
     ${recBlock('echo-'+c.id,15,'录音跟读')}
-    ${button('ai-try','target',Edition.web?'跟读与节奏分析':'逐词发音评分','link blue score-link','data-id="original"')}
+    ${button('ai-try','target',Pair.ready('speech')?'逐词发音评分':'跟读与节奏分析','link blue score-link','data-id="original"')}
   </section>`;
 }
 function home(){
@@ -331,7 +331,8 @@ function guide(){
     <p>时间按需要调整。四周计划会记录练习日，课程目录能回到之前的进度。</p>
     <h3>${Edition.web?'随身版练习':'本机 AI 助教'}</h3><p>${Edition.web?'在写作训练中逐条核对常见用法。在口语表达中对照示范，分析自己的跟读节奏与停顿。':'双击项目里的「启动拾句AI.cmd」，在写作页点「AI 批改」，或在口语页选「发音评分」。短句一次只读一遍。长段录音可在限时复述和自由独白里评估。'}</p>
     ${button('ai-help','target',Edition.web?'查看两种版本的功能':'AI 使用说明与运行状态','link blue')}
-    <h3>数据保存在本机</h3><p>请用同一浏览器和地址打开。清除站点数据或使用隐私窗口可能丢失进度。备份包含文字、收藏和进度，录音请单独下载。${Edition.web?'可在「安装与分享」保存离线音频。':'内置音频可离线使用。'}自填内容的朗读需要本机英文语音。</p>
+    ${button('pair-open','device','设备配对与同步','link blue')}
+    <h3>数据保存在本机</h3><p>配对后会自动同步学习进度。请用同一浏览器和地址打开。清除站点数据或使用隐私窗口可能丢失进度。备份包含文字、收藏和进度，录音请单独下载。${Edition.web?'可在「安装与分享」保存离线音频。':'内置音频可离线使用。'}自填内容的朗读需要本机英文语音。</p>
     <div class="actions">${button('export','download','导出学习数据','primary')}${button('restore','upload','恢复备份','secondary')}</div>
   </div>`);
 }
@@ -464,9 +465,9 @@ function saveTalk(){
 function setMode(mode){
   talkMode=mode;talkClock={total:modes[mode][1],left:modes[mode][1],end:0};page='talk';render(true);
 }
-function backup(){
-  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download='拾句备份-'+now+'.json';a.click();
+function backup(data=state,label='备份'){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='拾句'+label+'-'+now+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 function validate(v){
@@ -522,7 +523,7 @@ dlg.addEventListener('submit',async ev=>{
       case 'restore':{
         if(f.file.size>10000000)throw Error('备份过大，请检查文件。');
         const next=JSON.parse(await f.file.text());if(!validate(next))throw Error('这不是有效的拾句学习备份。');
-        state=next;begin();close();go(page);toast('已恢复学习数据。');break;
+        if(Pair.paired())Pair.detach();state=next;begin();close();go(page);toast('已恢复学习数据。');break;
       }
     }
   }catch(e){fail(e)}
@@ -673,7 +674,7 @@ document.addEventListener('click',async ev=>{
       }
       case 'week':go(id);break;
       case 'export':backup();break;
-      case 'restore':modal('从备份恢复',form('restore','<p>这会用备份中的文字和进度替换当前学习数据。录音不受影响。</p><input name="file" type="file" accept=".json" required>','确认恢复'));break;
+      case 'restore':modal('从备份恢复',form('restore','<p>这会用备份中的文字和进度替换当前学习数据。录音不受影响。'+(Pair.paired()?'恢复会先解除配对，避免覆盖另一台设备。':'')+'</p><input name="file" type="file" accept=".json" required>','确认恢复'));break;
       case 'bracket':{
         const a=b.form.elements.en;
         if(a.selectionStart===a.selectionEnd)throw Error('请先在英文框里选中要替换的词。');
@@ -682,13 +683,14 @@ document.addEventListener('click',async ev=>{
       }
       case 'suggest':$('.error').textContent=suggest(b.form.elements.en);break;
       case 'demo':delete b.form.dataset.reversed;Object.entries({en:"I'm looking for [a charger].",zh:'我在找[充电器]。',cue:'手机快没电了，向店员求助。',first:'a gift=一份礼物 / a notebook=一本笔记本 / a map=一张地图',second:''}).forEach(([k,v])=>b.form.elements[k].value=v);break;
-      default:if(act.startsWith('portal-'))await Portal.action(act);else if(act.startsWith('ai-'))await Tutor.action(b);else skillAction(b);
+      default:if(act.startsWith('pair-'))await Pair.action(act);else if(act.startsWith('portal-'))await Portal.action(act);else if(act.startsWith('ai-'))await Tutor.action(b);else skillAction(b);
     }
   }catch(e){fail(e)}
 });
 Portal.start();
 begin();render();
 Media.init().then(()=>{if(page==='today'&&!dlg.open&&!Media.busy()){$('.shadow').outerHTML=shadow(curr());Media.paint()}else if(page==='score'&&!dlg.open&&!Media.busy()){Tutor.refreshVoice()}else refreshRecorders()});
+Pair.start();
 setInterval(tick,250);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)finishReading();

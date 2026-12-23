@@ -116,7 +116,7 @@ const Pocket=(()=>{
       <div class="practice-tip"><b>${ico('bulb',16)} 下一遍怎么练</b>${advice}</div>
       ${spans.length?`<div class="gaps"><h3>停顿回听</h3>${spans.map(([a,b])=>button('ai-slice','play',fmt(Math.floor(a/1000))+' · '+((b-a)/1000).toFixed(1)+' 秒','link blue',`data-start="${a}" data-end="${b}" data-gap="1" data-free="${target?0:1}"`)).join('')}</div>`:''}
       ${study(target)}
-      <p class="ai-note">随身版在设备上分析音量和停顿，不判定读对了哪些音。逐音评分可在 Windows AI 版使用。</p>
+      <p class="ai-note">随身版在设备上分析音量和停顿，不判定读对了哪些音。配对自己的 AI 电脑后可进行逐音评分。</p>
     </section>`;
   }
   function help(){
@@ -125,8 +125,9 @@ const Pocket=(()=>{
       <p>30 课听说读写都能练。逐句检查用常见搭配和语法规则定位问题，可能漏掉错误，也可能把合适的表达标出来。请结合原意决定是否采纳。</p>
       <p>录音节奏图显示音量随时间的变化，可以对照示范时长、回听停顿、按音标练口型。环境噪声也会被计入。</p>
       <h3>Windows 电脑 · 本地 AI 版</h3>
-      <p>在 Windows 上按项目说明安装额外的本地模型，可使用 Qwen 作文批改和 OpenGOP 逐词、逐音素评分。网页版不会调用任何人的私人电脑。</p>
-      <p>两个版本的进度分别保存。需要换设备学习，可通过「安装与分享」导出和恢复文字备份。</p>
+      <p>在 Windows 上按项目说明安装额外的本地模型，可使用 Qwen 作文批改和 OpenGOP 逐词、逐音素评分。用手机连接自己的电脑后，批改和评分由这台电脑执行。</p>
+      <p>两端配对后，进度、作文和批改建议会自动同步。点评分才会把这段录音发给电脑，平时录音只留在这台设备。</p>
+      ${Pair.badge()}
       <a class="link blue" href="${Edition.repo}#windows-ai" target="_blank" rel="noopener noreferrer">查看 Windows AI 安装说明</a>
       <p><a class="blue" target="_blank" href="./CMUDICT_LICENSE.txt">CMU 发音词典许可</a></p>
     </div>`);

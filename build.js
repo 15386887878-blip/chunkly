@@ -9,6 +9,7 @@ function vendor(name){
 }
 const resources={
   HEAD:'',POCKET:'',PORTAL:read('src/portal.js'),
+  PAIRLIB:vendor('pair'),PROGRESS:read('src/progress.js'),PAIR:read('src/pair.js'),
   STYLE:read('src/style.css').replace('@@SCENES@@',base('scenes.png')).replace('@@CAFE@@',base('cafe.png'))+'\n'+read('src/skills.css')+'\n'+read('src/tutor.css'),
   TUTOR:read('src/tutor.js'),
   DIFF:vendor('diff'),FSRS:vendor('ts-fsrs'),COACH:read('src/coach.js'),COMPILER:read('src/stories.js'),

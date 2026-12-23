@@ -1,4 +1,4 @@
-/* All media stays in this browser. Only user-initiated recording requests a microphone. */
+/* Only user-initiated recording requests a microphone. Paired scoring is opt-in. */
 const Media = (() => {
   let db, playing, segment, stream, rec, recTimeout, recTimer, loading=false, epoch=0, speechDone, series=false;
   const urls = new Map(), files = new Map();
@@ -249,5 +249,5 @@ const Media = (() => {
     const url=URL.createObjectURL(blob);
     try{await once(url,1,control)}finally{URL.revokeObjectURL(url)}
   }
-  return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample};
+  return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample,isRecording:()=>!!(rec||loading)};
 })();
