@@ -16,8 +16,9 @@ const Desktop=(()=>{
       <span>${healthy?'本机 AI 就绪':online===null?'正在检查 AI':online?'AI 组件不全':'AI 未连接'}</span>${ico('right',14)}`;
   }
   function navigation(){
+    const home=`<button type="button" class="brand" data-act="nav" data-id="desk" aria-label="${Edition.name}学习首页">${$('#logo').innerHTML}<strong>${Edition.name}</strong></button>`;
     return `${stale?button('desk-conflict','redo','当前窗口已暂停保存 · 查看解决方法','dc-warning'):''}<div class="dc-rail">
-      <button type="button" class="brand" data-act="nav" data-id="desk" aria-label="拾句学习首页">${$('#logo').innerHTML}<strong>语翼</strong><b>英语</b></button>
+      ${home}
       <div class="dc-sections">
         ${navItem('nav','desk','学习首页','desk',page==='desk')}
         ${navItem('wing-stats','target','四项能力')}
@@ -36,7 +37,7 @@ const Desktop=(()=>{
         ${navItem('desk-settings','help','工具与设置')}
         ${navItem('wing-feedback','bubble','意见箱')}
       </div></div>
-      <div class="dc-compact"><button data-act="nav" data-id="desk" class="brand">${$('#logo').innerHTML}<strong>语翼</strong></button>
+      <div class="dc-compact">${home}
       <div>${steps.map((k,i)=>button('nav',modes4[i][1],'<span>'+modes4[i][0].slice(0,2)+'</span>',k===activeSkill()?'here':'',dataId(k)+' aria-label="'+modes4[i][0]+'"')).join('')}</div>
       <div class="dc-utilities">${button('desk-ai','',status(),'dc-state','title="本机 AI 运行状态"')}${ib('desk-settings','list','工具与设置')}</div></div>`;
   }
@@ -284,7 +285,7 @@ const Desktop=(()=>{
     state=doc;begin();close();go('desk');toast('已恢复，恢复前的进度也已保存。');
   }
   function start(){
-    document.title='语翼英语 · LingoWing '+Wing.guideVersion;
+    document.title=Edition.title;
     try{lastRaw=localStorage.getItem(KEY)}catch{unavailable=true}
     started=true;page='desk';render();
     if(recovered||unavailable){

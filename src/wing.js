@@ -192,7 +192,7 @@ const Wing=(()=>{
   ];
   function tour(i=0){
     const [title,icon,route,text]=chapters[i];
-    modal('语翼英语 · 使用指引 '+guideVersion,`<div class="wg-box"><small>第 ${i+1} 步 / ${chapters.length}　${route}</small><progress class="wg-progress" value="${i+1}" max="${chapters.length}"></progress>
+    modal(Edition.name+' · 使用指引 '+guideVersion,`<div class="wg-box"><small>第 ${i+1} 步 / ${chapters.length}　${route}</small><progress class="wg-progress" value="${i+1}" max="${chapters.length}"></progress>
       <h2>${ico(icon,24)} ${title}</h2><p>${text()}</p>
       <div class="actions">${i?btn('tour','上一步',i-1,'link'):''}${btn('tour',i===chapters.length-1?'完成指引':'下一步',i+1,'primary')}${btn('visit','去'+route,i,'link blue')}${btn('later','跳过','','link')}</div></div>`);
     if(i===0&&ensure().tutorial!==guideRevision){ensure().tutorial=guideRevision;save()}
@@ -206,7 +206,7 @@ const Wing=(()=>{
       <p class="error"></p><div class="actions">${btn('issue','前往 GitHub 预览','','primary')}<a class="link blue" href="${Edition.repo}/issues" target="_blank" rel="noopener noreferrer">查看已有意见</a></div></div>`);
   }
   function issueUrl(type,title,detail){
-    return Edition.repo+'/issues/new?'+new URLSearchParams({title:'['+type+'] '+title,body:'语翼英语 '+guideVersion+' · Windows\n\n'+detail});
+    return Edition.repo+'/issues/new?'+new URLSearchParams({title:'['+type+'] '+title,body:Edition.name+' '+Edition.version+' · Windows\n\n'+detail});
   }
   function visit(k){
     if(dlg.open)close();
@@ -387,7 +387,7 @@ const Wing=(()=>{
     const d=new Date(),occasionName=name||occasion(d),season=['冬日','春日','夏日','秋日'][Math.floor(((d.getMonth()+1)%12)/3)];
     const [en,zh]=wishes[occasionName]||wishes[season];
     root.dataset.kind=occasionName;root.dataset.date=M.stamp(d);
-    root.innerHTML=Scenery.draw(occasionName,season)+`<div class="wg-welcome"><div class="wg-wordmark">${$('#logo').innerHTML}语翼英语</div>
+    root.innerHTML=Scenery.draw(occasionName,season)+`<div class="wg-welcome"><div class="wg-wordmark">${$('#logo').innerHTML}${Edition.name}</div>
     <span>${name?'主题预览':dateLabel(d)}　·　${occasionName}</span>
     <h1 lang="en">${en}</h1><p>${zh}</p>
     ${btn('enter',(initial?'开始学习':name?'返回设置':'继续学习')+' '+ico('right',18),'','wg-enter')}</div>`;

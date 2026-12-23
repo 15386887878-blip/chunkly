@@ -1,5 +1,7 @@
-/* LingoWing · learning surfaces */
-.dc-rail .brand b{font-size:19px;display:inline;margin-left:-5px;letter-spacing:0}
+/* 语时句进 · learning surfaces */
+.desktop-mark{display:block;flex:none;object-fit:contain}
+.brand .desktop-mark{width:34px;height:34px;margin-right:2px}
+.brand strong{white-space:nowrap}
 .dc-rail .brand strong{font-size:19px}
 .dc-rail{gap:6px;padding-block:16px}
 .dc-nav-item,.dc-state{min-height:clamp(31px,4.4vh,43px)}
@@ -81,7 +83,7 @@ body:has(#wing-cover:not([hidden])){overflow:hidden}
 .wg-canvas.night+.wg-welcome{color:white;text-shadow:0 2px 16px #42183233}
 .wg-welcome{margin-left:10%;margin-top:-7vh;width:44%;color:#172e54;animation:wg-rise .72s cubic-bezier(.2,.8,.3,1) both}
 .wg-wordmark{font-weight:750;font-size:22px;margin-bottom:clamp(20px,6vh,86px)}
-.wg-wordmark svg{width:48px;height:48px;animation:wg-arrive 1.15s cubic-bezier(.18,.9,.36,1.1) both}
+.wg-wordmark .desktop-mark{width:48px;height:48px;animation:wg-arrive 1.15s cubic-bezier(.18,.9,.36,1.1) both}
 .wg-welcome>span{font-size:15px;letter-spacing:1px}
 .wg-welcome h1{font-size:clamp(36px,4.65vw,82px);line-height:1.05;margin:16px 0;letter-spacing:-.042em;text-wrap:balance;color:inherit;font-weight:740}
 .wg-welcome p{font-size:clamp(15px,1.19vw,21px);line-height:1.8;max-width:28em}
@@ -118,6 +120,8 @@ body:has(#wing-cover:not([hidden])){overflow:hidden}
   .wg-tasks button{padding:6px 8px}
 }
 @media(max-width:780px){
+  .dc-compact .brand strong{font-size:16px}
+  .dc-compact .brand .desktop-mark{width:28px;height:28px}
   .wg-grid,.wg-fields,.wg-fields.halves,.wg-cards{grid-template-columns:1fr}
   .wg-welcome{width:84%;margin:-27vh 8% 0}
   .wg-wordmark{margin-bottom:24px}

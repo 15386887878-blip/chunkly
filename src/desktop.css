@@ -8,9 +8,6 @@ body{background:#f5f7fb;color:#1c2c49}
 .dc-warning{position:fixed;top:8px;left:50%;transform:translateX(-50%);max-width:96vw;z-index:10;border-radius:10px;padding:10px 16px;background:#fff1d6;color:#853800;box-shadow:0 4px 15px #45301523}
 .dc-rail{display:flex;flex-direction:column;gap:14px;padding:24px 15px 14px;height:100%;overflow:auto;scrollbar-width:thin}
 .dc-rail .brand{justify-content:flex-start;margin:0 5px 13px;gap:5px}
-.dc-rail .brand svg{width:34px;height:34px}
-.dc-rail .brand strong{font-size:20px}
-.dc-rail .brand b{font-size:16px;letter-spacing:-.4px}
 .dc-label{font-size:11.5px;color:#7a89a3;margin:24px 13px 10px;letter-spacing:1.9px;font-weight:600}
 .dc-sections,.dc-bottom{display:grid;gap:4px}
 .dc-bottom{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -138,7 +135,6 @@ body{background:#f5f7fb;color:#1c2c49}
 }
 @media(max-width:1260px){
   :root{--rail:180px;--dc-pad:24px;--dc-gap:17px}
-  .dc-rail .brand b{display:none}
   .dc-four{gap:12px}
   .dc-path{padding:15px 14px}
   .dc-path>span{font-size:12px}

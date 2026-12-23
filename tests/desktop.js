@@ -3,6 +3,24 @@ const {device}=require('./pair');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
+const brand=require('../assets/desktop.json');
+const icon=fs.readFileSync('assets/'+brand.name+'.ico');
+const frames=new Map();
+assert.equal(icon.readUInt32LE(0),65536);
+for(let i=0;i<icon.readUInt16LE(4);i++){
+  const pos=6+i*16,size=icon[pos]||256,offset=icon.readUInt32LE(pos+12);
+  const png=icon.subarray(offset,offset+icon.readUInt32LE(pos+8));
+  assert.equal(png.readUInt32BE(16),size);
+  assert.equal(png.readUInt32BE(20),size);
+  assert.equal(png[25],6);
+  frames.set(size,'data:image/png;base64,'+png.toString('base64'));
+}
+assert.deepEqual([...frames.keys()],[16,20,24,32,40,48,64,96,128,192,256]);
+assert.ok(html.includes('<link rel="icon" href="'+frames.get(64)+'">'));
+assert.ok(html.includes('src="'+frames.get(128)+'"'));
+assert.ok(html.includes('<title>'+brand.name+' · 英语听说读写</title>'));
+assert.ok(html.includes('启动'+brand.name+'.cmd')&&fs.existsSync('启动'+brand.name+'.cmd'));
+assert.ok(!/语翼|LingoWing/.test(html));
 const source=html.split('<script>')[1].split('Portal.start();')[0];
 const host=device(false);
 const context=host.sandbox;
@@ -26,6 +44,8 @@ const run=vm.runInNewContext(source+code,{...context,localStorage:context.localS
 async function test(){
   const {Desktop,progress,day,weekly,go,act}=run;
   await Promise.resolve();
+  assert.equal(Desktop.navigation().split('<strong>'+brand.name+'</strong>').length,3);
+  assert.equal(run.key,'chunkly.learning.v1');
   assert.ok(run.t().includes('学习足迹')&&run.t().includes('听说读写'));
   assert.equal(Desktop.resume(),'listen');
   assert.equal(Desktop.changeSpan({before:'We need discuss it.',after:'We need to discuss it.'}).delta.trim(),'to');
@@ -54,6 +74,7 @@ async function test(){
     assert.ok(!Scenery.draw(name,'冬日').includes('undefined'));
   }
   const ticket=new URL(Wing.issueUrl('课程纠错','a&b','hello + #how'));
+  assert.ok(ticket.searchParams.get('body').startsWith(brand.name+' '+brand.version));
   assert.equal(ticket.hostname,'github.com');
   assert.equal(ticket.pathname,'/15386887878-blip/chunkly/issues/new');
   assert.ok(ticket.searchParams.get('body').endsWith('hello + #how'));
