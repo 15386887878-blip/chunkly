@@ -1,10 +1,14 @@
-# 语时句进 · 拾句随身版
+# <img src="./assets/语时句进.png" width="44" height="44" alt=""> 语时句进
 
-**[下载 Windows 桌面版](https://github.com/15386887878-blip/chunkly/releases/latest)**　|　[安装本机 AI](#windows-ai)　|　[打开拾句随身版](https://15386887878-blip.github.io/chunkly/)　|　[下载完整项目](https://github.com/15386887878-blip/chunkly/archive/refs/heads/main.zip)
+**[下载 Windows 版 6.0.1（ZIP）](https://github.com/15386887878-blip/chunkly/releases/download/v6.0.1/Yushijujin-6.0.1-Windows.zip)**　|　[更新日志](https://github.com/15386887878-blip/chunkly/releases/latest)　|　[安装本机 AI](#windows-ai)　|　[打开拾句随身版](https://15386887878-blip.github.io/chunkly/)　|　[下载源码](https://github.com/15386887878-blip/chunkly/archive/refs/heads/main.zip)
 
 从 *It's on me.* 到 *Drinks are on me.*，再到 *Dinner's on the company.*。先在故事中听懂一句话，再换掉人物和事情，用同一个句型说自己的事。30 个生活故事，90 组语块，434 种换词组合。
 
 ## Windows 桌面版 6.0.1
+
+原「拾句」Windows 桌面版现名「语时句进」。下载后完整解压，双击 `index.html` 即可练习。要使用本机 AI 批改和发音评分，请先[安装模型](#windows-ai)，再双击「启动语时句进.cmd」。
+
+**从旧版升级**时，先导出学习进度，另存重要录音，退出旧版服务并关闭学习窗口。将新版文件更新到原来的项目目录，保留原来的 `.ai` 文件夹，继续使用同一个浏览器。已安装的模型可以沿用。
 
 第一次使用时，选择当前阶段、学习目标、可用时间，分别估计听说读写的起点。已经有进度的用户可以从「工具与设置 → 学习档案」补填。「新手指引」有六步，每步都能直接进入对应的练习。
 
@@ -16,7 +20,7 @@
 
 桌面版继续使用拾句原有的数据路径。手机随身版仍使用原名，桌面版新增的档案、每日任务和能力记录只保存在本机。
 
-解压后双击 `index.html` 可以直接练习。装好[本机模型](#windows-ai)后，双击「启动语时句进.cmd」或桌面上的「语时句进」。原有「拾句 AI」快捷方式也能使用。默认浏览器为 Edge 或 Chrome 时，启动器会优先打开独立窗口。其他浏览器使用普通窗口。升级前先导出进度，退出旧版服务并关闭旧学习窗口，保留原来的项目路径、浏览器配置和 `.ai` 文件夹。用新版文件更新项目，勿覆盖个人文件。
+原有「拾句 AI」快捷方式也能使用。默认浏览器为 Edge 或 Chrome 时，启动器会优先打开独立窗口。其他浏览器使用普通窗口。
 
 - **今日学习**会显示上次学到的地方和四项练习的进度。点「语块变一变」里有颜色的部分换词，或点两次「换个例句」，看看请客时怎样换主语和付款人，再点「用这句练发音」。
 - **听力与阅读**共用原文。阅读时标出语块，点「听写这句」，可以直接重听和核对。听错的句子收进「听写错句本」。
