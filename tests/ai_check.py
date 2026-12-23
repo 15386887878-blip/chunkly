@@ -57,6 +57,7 @@ def check_speech():
     for w in ok['words']+wrong['words']:
         assert 0<=w['start']<=w['end']<=ok['length']+20
         assert w['ipa'] and w['phones'] and all(p['cue'] and p['ipa'] and 0<=p['score']<=100 for p in w['phones'])
+        assert all(0<=p['start']<=p['end']<=ok['length']+20 for p in w['phones'])
     print('Same clip, matched and mismatched prompts:',ok['scores']['total'],wrong['scores']['total'],
           [(w['word'],w['score']) for w in wrong['words']],flush=True)
     call('speech',sound('I take the bus to work.'),b,status=422)

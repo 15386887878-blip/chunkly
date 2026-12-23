@@ -114,6 +114,7 @@ const Tutor=(()=>{
     return status+`<section class="review-sheet">
       <div class="flex"><h3>${ico('pen',17)}${a.rules?'逐句检查':'逐句批改'}</h3><small>${a.rules?'本地规则':'Qwen3 · 电脑'}</small></div>
       <p class="task-note"><b>核对任务</b>　${esc(a.task)}</p>
+      ${!Edition.web&&a.issues.length?Desktop.editingTools(a):''}
       ${a.issues.length?`<div class="ai-count">${left?'还有 '+left+' 处建议待看':'已采纳全部建议，可以再检查一次'}</div>`:
         '<p class="ai-count">这次没有定位到明确需要修改的片段。再核对一遍时态和任务要求。</p>'}
       ${a.issues.map((item,i)=>{
@@ -126,6 +127,7 @@ const Tutor=(()=>{
             ${button('ai-locate','target','定位第 '+line+' 行','link blue',attr)}</div>
           <div class="edit-pair"><span lang="en">${phrase(false)}</span>${ico('next',15)}<b lang="en">${phrase(true)||'删除此处'}</b></div>
           <p>${esc(item.why)}</p>
+          ${!Edition.web?Desktop.tryButton(item,i):''}
           <div class="adopt-buttons">${readBack(a,i)?button('ai-read-back','mic','练这句发音','link blue read-back',attr):''}${item.accept?'已采纳':''}${button('ai-adopt',item.accept?'redo':'check',item.accept?'撤销这处':'采纳这处',item.accept?'link blue':'secondary',attr)}</div>
         </article>`;
       }).join('')}
@@ -173,7 +175,12 @@ const Tutor=(()=>{
     const offset=offsetAt(a,i);
     const editor=$('#composition');
     if(locate){
-      editor.focus();editor.setSelectionRange(x.start+offset,x.start+offset+(x.accept?x.after:x.before).length);
+      let start=x.start+offset,length=(x.accept?x.after:x.before).length;
+      if(!Edition.web){
+        const span=Desktop.changeSpan(x);
+        start+=span.left;length=x.accept?span.delta.length:span.old.length;
+      }
+      editor.focus();editor.setSelectionRange(start,start+length);
       editor.scrollIntoView({block:'center',behavior:'smooth'});return;
     }
     x.accept=!x.accept;
@@ -197,7 +204,9 @@ const Tutor=(()=>{
   function recordInfo(key){
     if(!key.startsWith('pron-'))return {};
     const reference=promptText(),old=Media.files.get(key);
-    return {reference,previous:old?.assessment?.target===reference.replace(/[’‘]/g,"'")?old.assessment.scores?.total:undefined};
+    const same=old?.assessment?.target===reference.replace(/[’‘]/g,"'");
+    return {reference,previous:same?old.assessment.scores?.total:undefined,
+      previousWords:!Edition.web&&same?old.assessment.words?.map(w=>({word:w.word,score:w.score})):undefined};
   }
   function resetSource(){
     activeWord=-1;lastTake=null;trial=picked=null;source='mic';scoreError='';
@@ -207,8 +216,21 @@ const Tutor=(()=>{
     mode=next;modeFor=current;resetSource();
     if(mode==='custom')custom=Media.files.get(takeKey())?.reference||'';
   }
+  function rememberPrompt(){
+    if(Edition.web)return;
+    const before=day().studio,text=mode==='custom'?custom:'';
+    if(before?.id===current&&before.mode===mode&&before.text===text)return;
+    day().studio={id:current,mode,text};save();
+  }
+  function restorePrompt(){
+    const last=day().studio;
+    if(last?.id===current&&['original','variant','custom'].includes(last.mode)&&typeof last.text==='string'&&last.text.length<=200){
+      choose(last.mode);if(last.mode==='custom')custom=last.text;
+    }else choose('original');
+  }
   function speaker(){
     if(modeFor!==current)choose('original');
+    rememberPrompt();
     const c=curr(),text=promptText(),zh=mode==='variant'?M.sentence(c,values).zh:originals(c).zh;
     return speakingMenu()+`<div class="layout skills-layout"><div class="card lesson stage voice-studio">
       <div class="skill-pad">
@@ -221,7 +243,7 @@ const Tutor=(()=>{
           <div class="voice-controls">${button('ai-listen','audio','听示范','link blue','data-id="1"')}${button('ai-listen','play','0.8× 慢速','link blue','data-id="0.8"')}
           ${button('nav','swap','回去换词','link','data-id="today"')}</div>
         </section>
-        ${Pair.badge()}
+        ${Edition.web?Pair.badge():''}
         <div id="voice-box">${voiceBox()}</div>
         ${lastScore()}
         <div id="pron-feedback" aria-live="polite">${voicePanel()}</div>
@@ -259,6 +281,7 @@ const Tutor=(()=>{
   function finishRecord(){resetSource();refreshVoice()}
   function updateCustom(el){
     custom=el.value.trim();
+    rememberPrompt();
     scoreError='';
     refreshVoice();
   }
@@ -304,7 +327,9 @@ const Tutor=(()=>{
     </div>`;
   }
   function soundCue(ph){
-    return `<div class="phone-tip"><b>${esc(ph.pos)} /${esc(ph.ipa)}/</b>${ph.missed?'这个音没有听清。':ph.near?'可能更接近 /'+esc(ph.near)+'/，回听确认。':''}${esc(ph.cue)}</div>`;
+    const play=!Edition.web&&!ph.missed&&Number.isFinite(ph.start)&&Number.isFinite(ph.end)&&ph.end>ph.start?
+      button('ai-slice','headset','慢听这个音及前后音','link blue','data-phone="1" data-start="'+ph.start+'" data-end="'+ph.end+'"'):'';
+    return `<div class="phone-tip"><b>${esc(ph.pos)} /${esc(ph.ipa)}/</b>${ph.missed?'这个音没有听清。':ph.near?'可能更接近 /'+esc(ph.near)+'/，回听确认。':''}${esc(ph.cue)} ${play}</div>`;
   }
   function advice(r){
     const choices=[['accuracy','下一句先放慢速度，把重读词的元音读清楚。也可以选一句原话做逐词评分。'],
@@ -317,13 +342,17 @@ const Tutor=(()=>{
     const r=row.assessment,scripted=!!r.target;
     if(scripted&&(row!==lastTake||!r.words[activeWord])){
       lastTake=row;
-      const ranked=r.words.map((w,i)=>({i,score:w.unclear?0:Math.min(w.score,...w.phones.map(p=>p.score))}));
-      activeWord=ranked.sort((a,b)=>a.score-b.score)[0]?.i??0;
+      if(!Edition.web)activeWord=Desktop.weakest(r)?.i??0;
+      else{
+        const ranked=r.words.map((w,i)=>({i,score:w.unclear?0:Math.min(w.score,...w.phones.map(p=>p.score))}));
+        activeWord=ranked.sort((a,b)=>a.score-b.score)[0]?.i??0;
+      }
     }
     return `<section class="score-report">
       ${scoreHead(r,row.previous,demo)}
       ${demo?'<p class="ai-error">分析的是内置合成示范音。点「切回录音」可以测试自己的发音。</p>':''}
       ${r.notes.map(text=>`<p class="score-note">${esc(text)}</p>`).join('')}
+      ${!Edition.web&&scripted&&!demo?Desktop.advice(r,row.previousWords):''}
       ${scripted?`<h3>逐词回听</h3><div class="word-scores">${r.words.map((w,i)=>`<button data-act="ai-word" class="${shade(w.score)}" data-id="${i}" aria-pressed="${i===activeWord}"><b lang="en">${esc(w.word)}</b><span>${w.score}</span></button>`).join('')}</div>
       <div class="score-legend">绿色 80 分起 · 橙色 60–79 分 · 红色低于 60 分</div>
       ${wordExplanation(r,activeWord)}`:''}
@@ -356,9 +385,9 @@ const Tutor=(()=>{
   async function hearPart(b){
     const {free,gap,start,end}=b.dataset,row=free==='1'?freeTake:selectedTake();
     if(!row)return;
-    const pcm=await samples(row),pad=gap?1000:115;
+    const pcm=await samples(row),phone=b.dataset.phone==='1',pad=gap?1000:phone?78:115;
     const from=Math.max(0,(Number(start)-pad)*16),to=Math.min(pcm.length,(Number(end)+pad+70)*16);
-    if(b.isConnected)await Media.playSample(wavBlob(pcm.subarray(from,to)),b);
+    if(b.isConnected)await Media.playSample(wavBlob(pcm.subarray(from,to)),b,phone ? .72 : 1);
   }
   function freeReport(row,key){
     return report(row)+button('ai-regrade','redo',Edition.web&&Pair.ready('speech')?'发至电脑重新分析':'重新分析这段录音','link blue wide','data-key="'+key+'"');
@@ -390,7 +419,8 @@ const Tutor=(()=>{
       row.assessment=result;activeWord=-1;
       if(storeKey&&Media.files.get(storeKey)===row)await Media.store(storeKey,row);
       if(!free&&!demo&&full){
-        const weak=result.words.filter(w=>w.score<80).sort((a,b)=>a.score-b.score)[0];
+        const focus=!Edition.web&&Desktop.weakest(result);
+        const weak=Edition.web?result.words.filter(w=>w.score<80).sort((a,b)=>a.score-b.score)[0]:focus?.value<80?focus.w:null;
         progress(lesson.id).voice={date:now,target:ref,score:result.scores.total,word:weak?.word||''};
         save();
       }
@@ -415,6 +445,9 @@ const Tutor=(()=>{
       Array.isArray(r.words)&&r.words.every(w=>typeof w.word==='string'&&w.word.length<=200&&n(w.score)&&Number.isFinite(w.start)&&Number.isFinite(w.end)&&Array.isArray(w.phones)&&w.phones.every(p=>n(p.score)))&&
       Array.isArray(r.notes)&&Array.isArray(r.pauses)&&r.pauses.every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite));
   }
+  function practice(text){
+    choose('custom');custom=text;go('score');
+  }
   function refreshLabels(){
     const control=$('[data-act="ai-write"]');
     if(control)control.innerHTML=ico('pen',18)+(Pair.ready('writing')?'AI 批改':'逐句检查');
@@ -433,6 +466,7 @@ const Tutor=(()=>{
       case 'ai-help':await help();break;
       case 'ai-quit':{
         const status=$('#ai-state');await request('quit');
+        if(!Edition.web)setTimeout(()=>Desktop.probe(),900);
         if(status)status.textContent='本机 AI 已关闭，常规练习仍可使用。';break;
       }
       case 'ai-write':await review();break;
@@ -464,6 +498,7 @@ const Tutor=(()=>{
       }
       case 'ai-score':if(validRef())await assess();break;
       case 'ai-free':case 'ai-regrade':await assess(key,act==='ai-regrade');break;
+      case 'ai-again':if(source!=='mic'){resetSource();refreshVoice()}focusPart('.capture');break;
       case 'ai-replay':await Media.playSample(selectedTake().blob,b);break;
       case 'ai-slice':await hearPart(b);break;
       case 'ai-word':activeWord=+id;$('#pron-feedback').innerHTML=voicePanel();focusPart('.word-detail');break;
@@ -471,5 +506,6 @@ const Tutor=(()=>{
     }
   }
   return {action,file,writePanel,writingBusy,speechBusy:()=>!!pending,validFeedback,rebuilt,draftChanged,speaker,recordActions,recordInfo,refreshVoice,finishRecord,updateCustom,validRef,report,wavBlob,
-    localStatus:()=>request('status'),relay,anyWriting,refreshLabels,validScore};
+    localStatus:()=>request('status'),relay,anyWriting,refreshLabels,validScore,practice,restorePrompt,
+    localHistory:(name,input)=>!Edition.web&&['save','load','list'].includes(name)?request(name,input):Promise.reject(Error('仅电脑版可使用本机备份。'))};
 })();

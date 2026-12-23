@@ -82,9 +82,31 @@ task 是一个供作者核对写作要求的中文问句。对比 task 与 draft
 def normalize(s):
     return s.replace('’',"'").replace('‘',"'").replace('“','"').replace('”','"')
 
+# Deterministic checks for recurrent lesson errors. Keep matches narrow: e.g.
+# "look forward to meeting" is safe here, while "want to meet" is different.
+LESSON_PATTERNS = [
+    (r"\b(?:I|We)\s+look forward to (meet)(?= (?:you|him|her|them)\b)",
+     'meeting','词形','look forward to 里的 to 是介词，后面用动名词 meeting 表示期待见面。'),
+    (r"\b(?:I|We|They|You) need (discuss)(?= (?:it|the|this|our|a)\b)",
+     'to discuss','语法','这里 need 后面接要做的事，用 need to discuss。discuss 后直接接讨论的内容。'),
+    (r"\b(?:I|We|They|You) (?:did not|didn't) (went)\b",
+     'go','词形','did 已经表示过去时间，后面的动词用原形 go。'),
+    (r"\bI (am agree)(?= with\b|[.!?]|$)",
+     'agree','语法','agree 本身就是动词。表示赞同时说 I agree，不加 am。'),
+    (r"(?:^|[.!?]\s+)Drinks (is)(?= on (?:me|us|you|the company|the house)[.!?]?(?:\s|$))",
+     'are','语法','Drinks 是复数，换成 Drinks are on me。换回单数时可以说 Dinner is on me。'),
+]
+
+def lesson_checks(text):
+    for pattern,after,kind,why in LESSON_PATTERNS:
+        for match in re.finditer(pattern,text,re.I):
+            a,b=match.span(1)
+            yield {'start':a,'stop':b,'before':text[a:b],'after':after,'why':why,'kind':kind}
+
 def feedback(data,draft):
     valid=[]
     flat=normalize(draft)
+    checks=list(lesson_checks(flat))
     for issue in data['issues'][:6]:
         old,new=(issue[k].strip() for k in ('before','after'))
         why=issue['why'].strip()
@@ -109,12 +131,18 @@ def feedback(data,draft):
             valid.append({'before':draft[a:b],'after':new,'why':why[:300],
                           'kind':issue['kind'],'start':a,'stop':b})
             break
+    skipped=max(0,sum(i['kind']!='表达建议' for i in data['issues'])-len(valid))
+    for check in checks:
+        if len(valid)>=6:break
+        if any(check['start']<v['stop'] and check['stop']>v['start'] for v in valid):continue
+        check['before']=draft[check['start']:check['stop']]
+        valid.append(check)
     def jsindex(n):return len(draft[:n].encode('utf-16-le'))//2
     for item in valid:
         item['start'],item['stop']=jsindex(item['start']),jsindex(item['stop'])
     return {'engine':'Qwen3 4B','issues':sorted(valid,key=lambda x:x['start']),
             'task':data['task'].strip()[:360],'practice':data['practice'].strip()[:360],
-            'skipped':max(0,sum(i['kind']!='表达建议' for i in data['issues'])-len(valid))}
+            'skipped':skipped}
 
 def assess(request):
     global _started

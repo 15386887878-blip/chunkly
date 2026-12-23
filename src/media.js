@@ -242,12 +242,12 @@ const Media = (() => {
     return {blob:new Blob([data.buffer],{type:'audio/wav'}),peaks,seconds:n/sr};
   }
   window.addEventListener('pagehide',()=>{finish();stop(true)});
-  async function playSample(blob,control){
+  async function playSample(blob,control,rate=1){
     if(busy())return;
     const wasPlaying=playing?.control===control;
     stop();if(wasPlaying)return;
     const url=URL.createObjectURL(blob);
-    try{await once(url,1,control)}finally{URL.revokeObjectURL(url)}
+    try{await once(url,rate,control)}finally{URL.revokeObjectURL(url)}
   }
   return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample,isRecording:()=>!!(rec||loading)};
 })();

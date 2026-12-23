@@ -46,7 +46,7 @@ const context={
   window:{addEventListener(){},scrollTo(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
   setInterval(){},clearInterval(){},setTimeout(){},clearTimeout(){},console,Blob,assert,URL
 };
-const core=script.split('begin();render();\nMedia.init()')[0];
+const core=script.split('Portal.start();')[0];
 vm.runInNewContext(core+`
 begin();
 assert.equal(current,'c0-0');

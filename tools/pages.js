@@ -43,7 +43,7 @@ module.exports=function buildPages({settings,read,resources,assemble}){
     .replace('data:image/png;base64,@@CAFE@@','./cafe.webp')+
     '\n'+['skills','tutor','portal'].map(k=>read('src/'+k+'.css')).join('\n');
   const html=assemble({...resources,
-    STYLE:css,HEAD:read('web/head.html').replaceAll('@@URL@@',settings.url),
+    STYLE:css,DESKTOP:'const Desktop=null;',HEAD:read('web/head.html').replaceAll('@@URL@@',settings.url),
     TRACKS:JSON.stringify(tracks),VOICE:JSON.stringify(voices),POCKET:read('web/pocket.js').replace('@@LEXICON@@',read('web/words.json')),
     EDITION:JSON.stringify({...settings,web:true,qr:'./share.png',packs})
   });

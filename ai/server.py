@@ -10,6 +10,7 @@ ROOT=APP.parent
 HOME=ROOT/'.ai'
 sys.path[:0]=[str(APP),str(HOME/'lib')]
 import writing
+import history
 
 PORT=48681
 HOST='127.0.0.1'
@@ -80,8 +81,18 @@ class Handler(BaseHTTPRequestHandler):
         key=self.headers.get('X-Chunkly-Key','')
         if not self.allowed() or not secrets.compare_digest(key.encode(),TOKEN.encode()):
             return self.send(403,{'error':'AI 会话已过期，请重试。'})
-        last_use=time.monotonic()
         if self.path=='/api/status':return self.send(200,installed())
+        last_use=time.monotonic()
+        if self.path in ('/api/save','/api/list','/api/load'):
+            action=self.path[5:]
+            length=self.headers.get('Content-Length','')
+            if not length.isdecimal() or len(length)>9 or not 0<int(length)<=(history.LIMIT+256 if action=='save' else 2048):
+                return self.send(413,{'error':'请使用手动导出，当前备份超出限制。'})
+            try:
+                data=json.loads(self.rfile.read(int(length)))
+                return self.send(200,history.handle(action,data))
+            except (OSError,ValueError,RecursionError):
+                return self.send(422,{'error':'无法读写本机备份。请检查可用空间或手动导出进度。'})
         if self.path=='/api/quit':
             if WRITING.locked() or SPEECH.locked():
                 return self.send(409,{'error':'请等当前分析完成再退出。'})
@@ -156,8 +167,35 @@ def online():
             return 'speech' in json.loads(res.read(200))
     except (OSError,ValueError,IndexError,AttributeError):return False
 
-def launch(open_page=True):
+def browser_window():
+    """Use the existing browser profile so local file progress stays available."""
+    page=ROOT/'index.html'
+    if os.name=='nt':
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                    r'Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.html\UserChoice') as key:
+                prog_id=winreg.QueryValueEx(key,'ProgId')[0].lower()
+        except OSError:
+            prog_id=''
+        exe='chrome.exe' if prog_id.startswith('chromehtml') else 'msedge.exe' if prog_id.startswith('msedgehtm') else None
+        if exe:
+            for hive in (winreg.HKEY_CURRENT_USER,winreg.HKEY_LOCAL_MACHINE):
+                try:
+                    with winreg.OpenKey(hive,r'Software\Microsoft\Windows\CurrentVersion\App Paths'+'\\'+exe) as key:
+                        browser=Path(winreg.QueryValue(key,None).strip('"'))
+                    if browser.name.lower()==exe and browser.is_file():
+                        subprocess.Popen([str(browser),'--app='+page.as_uri()],cwd=ROOT,close_fds=True)
+                        return
+                except OSError:
+                    continue
+    os.startfile(str(page))
+
+def launch(open_page=True,desktop=False):
     if not all(installed().values()):
+        if desktop:
+            browser_window()
+            return
         raise SystemExit('缺少本地 AI 资源。请在项目目录按 README 的步骤安装。')
     if not online():
         child=subprocess.Popen([sys.executable,'-I',str(APP/'server.py')],cwd=ROOT,
@@ -170,10 +208,16 @@ def launch(open_page=True):
         if not online():
             if child.poll() is None:child.terminate()
             raise SystemExit('本机 AI 启动失败，请确认端口 48681 没有被其他程序占用。')
-    if open_page:
+    if desktop:
+        browser_window()
+    elif open_page:
         # Keep using the same local file, browser storage and existing study records.
         os.startfile(str(ROOT/'index.html'))
 
 if __name__=='__main__':
-    if '--open' in sys.argv or '--start' in sys.argv:launch('--open' in sys.argv)
+    if '--desktop' in sys.argv:
+        try:launch(desktop=True)
+        except (OSError,SystemExit):
+            os.startfile(str(ROOT/'index.html'))
+    elif '--open' in sys.argv or '--start' in sys.argv:launch('--open' in sys.argv)
     else:serve()

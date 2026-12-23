@@ -50,7 +50,10 @@ const Pair=(()=>{
         toast('两端改动有重叠，已在「设备配对」保留两份文字。');
       }
       if(next){
-        localStorage.setItem(KEY,JSON.stringify(next));state=next;
+        const raw=JSON.stringify(next);
+        if(!Edition.web&&!Desktop.canWrite(raw))return failSync('电脑进度暂时无法保存，请检查学习窗口。');
+        localStorage.setItem(KEY,raw);state=next;
+        if(!Edition.web)Desktop.saved(raw);
       }
       packet=result.packet;
       persist();

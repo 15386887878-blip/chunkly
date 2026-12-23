@@ -118,6 +118,7 @@ def _phone(p):
     cue=CUES.get(p.base_phone,'先慢读这个词，再放回句子里跟读。')
     if p.phone=='AH0':cue='这里是弱读的 /ə/。放松下巴和舌头，轻短带过，试读 about 的第一个音。'
     return {'ipa':p.ipa,'score':_points(p.score_100),'missed':missed,'near':neighbor,'cue':cue,
+            'start':max(0,round(p.start_ms)),'end':max(0,round(p.end_ms)),
             'pos':{'initial':'词首','medial':'词中','final':'词尾','single':'单音'}.get(p.position,'这个音')}
 
 def score(pcm, text=''):

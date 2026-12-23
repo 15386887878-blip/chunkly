@@ -9,6 +9,7 @@ function vendor(name){
 }
 const resources={
   HEAD:'',POCKET:'',PORTAL:read('src/portal.js'),
+  DESKTOP:read('src/desktop.js'),
   PAIRLIB:vendor('pair'),PROGRESS:read('src/progress.js'),PAIR:read('src/pair.js'),
   STYLE:read('src/style.css').replace('@@SCENES@@',base('scenes.png')).replace('@@CAFE@@',base('cafe.png'))+'\n'+read('src/skills.css')+'\n'+read('src/tutor.css'),
   TUTOR:read('src/tutor.js'),
@@ -21,7 +22,7 @@ const resources={
 const settings=require('./web/site.json');
 const qr='data:image/png;base64,'+read('docs/share.png','base64');
 resources.EDITION=JSON.stringify({...settings,web:false,qr});
-resources.STYLE+='\n'+read('src/portal.css');
+resources.STYLE+='\n'+read('src/portal.css')+'\n'+read('src/desktop.css');
 function assemble(data){
   return read('src/page.html').replace(/@@(\w+)@@/g,(_,key)=>{
     if(!(key in data))throw new Error('Missing '+key);
@@ -30,5 +31,10 @@ function assemble(data){
 }
 const html=assemble(resources);
 fs.writeFileSync(path.join(__dirname,'index.html'),html);
+// ICO may contain a PNG image verbatim. Reuse the app's 192 px artwork.
+const tile=read('docs/icon-192.png',null),ico=Buffer.alloc(22);
+ico.writeUInt16LE(1,2);ico.writeUInt16LE(1,4);ico[6]=ico[7]=192;
+ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(tile.length,14);ico.writeUInt32LE(22,18);
+fs.writeFileSync(path.join(__dirname,'assets/chunkly.ico'),Buffer.concat([ico,tile]));
 console.log('Built index.html',Math.ceil(Buffer.byteLength(html)/1024)+' KiB');
-require('./tools/pages.js')({settings,read,resources,assemble});
+if(!process.argv.includes('--desktop'))require('./tools/pages.js')({settings,read,resources,assemble});

@@ -1,6 +1,7 @@
 *.bin binary
 *.webp binary
 *.png binary
+*.ico binary
 *.cmd text eol=crlf
 docs/*.js text eol=lf
 docs/*.html text eol=lf

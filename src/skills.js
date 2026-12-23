@@ -65,6 +65,7 @@ function skillsProgress(){
   </section>`;
 }
 function subTitle(){
+  if(!Edition.web)return Desktop.heading();
   return title('今日练习',`<button class="streak" data-act="nav" data-id="plan">${ico('fire',21)}连续学习 <strong>${streak()}</strong> 天 ${ico('right',14)}</button>`,dateLabel(new Date()));
 }
 function chooseLesson(){
@@ -241,7 +242,7 @@ function transcript(s,audioOnly=false){
   return `<div class="passage ${showFocus||audioOnly?'with-marks':''}">${s.lines.map((l,i)=>`<div class="segment ${l.key?'keyline':''}">
     ${ib('story-line','play','播放第 '+(i+1)+' 句','data-index="'+i+'"','mini')}
     <div>${l.speaker?`<b class="speaker-name">${esc(l.speaker)}</b>`:''}<span lang="en">${esc(l.en)}</span>${shownTranslations?`<small>${esc(l.zh)}</small>`:''}
-    ${l.key&&(showFocus||audioOnly)?`<div class="mark-actions">${button('explain','bulb','拆句型','link blue','data-id="'+l.key+'"')}${fav(l.key,'mini')}</div>`:''}</div></div>`).join('')}</div>`;
+    ${l.key&&(showFocus||audioOnly)?`<div class="mark-actions">${button('explain','bulb','拆句型','link blue','data-id="'+l.key+'"')}${!Edition.web?button('desk-dictate','headset','听写这句','link blue','data-id="'+focusIds(s).indexOf(i)+'"'):''}${fav(l.key,'mini')}</div>`:''}</div></div>`).join('')}</div>`;
 }
 
 
@@ -355,7 +356,7 @@ function writer(){
     <label class="field">${revising?'修改稿':'初稿'}<textarea id="composition" rows="6" spellcheck="true" lang="en" maxlength="3500" placeholder="Write in English…">${esc(text)}</textarea></label>
     <div class="flex post-editor"><small><b id="word-count">${Coach.words(text).length}</b> 词 · 自动保存</small>
       <div class="actions">${button('analyse','check',revising?'再次自查':'快速自查','secondary')}${button('ai-write','pen',Pair.ready('writing')?'AI 批改':'逐句检查','primary',Tutor.writingBusy()?'disabled':'')}</div></div>
-    ${Pair.badge()}
+    ${Edition.web?Pair.badge():''}
     <div id="ai-edits" aria-live="polite">${Tutor.writePanel(p)}</div>
     ${revising?`<div id="diagnostics">${diagnostics(text)}</div>
       <details class="model-letter"><summary>看一篇参考范文</summary><p lang="en">${esc(s.example)}</p><p>和你的稿子比一比，挑一个能用到自己生活里的表达。</p></details>

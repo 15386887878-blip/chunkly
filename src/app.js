@@ -17,7 +17,7 @@ function toast(text){
 }
 const today=()=>M.stamp(new Date());
 const blank=()=>({version:1,start:today(),days:{},favorites:[],own:[],entries:{},rate:.8,plans:{},talk:{},clips:{}});
-const getStored=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const getStored=()=>{if(!Edition.web)return Desktop.read();try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 let state=getStored()||blank(), now=today(), page='listen', current, values, isLoop=false, promptIndex=0, introOpen=false;
 let lib={scene:'全部',kind:'全部',topic:'全部',level:'全部',query:'',source:'全部',hide:false,limit:12};
 let countdown={total:60,left:60,end:0},talkClock={total:600,left:600,end:0},talkMode=0,clipBuffer,previewURL,customStep=0;
@@ -32,7 +32,13 @@ const groupName=c=>M.topics[c.group];
 const sceneIcon=s=>({'社交':'coffee','职场':'desk','情绪':'heart','日常':'sun'}[s]);
 const fav=(id,cls='')=>ib('favorite','save',state.favorites.includes(id)?'取消收藏':'收藏语块',`data-id="${id}" aria-pressed="${state.favorites.includes(id)}"`,cls+(state.favorites.includes(id)?' marked':''));
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state));Pair.changed()}catch{toast('浏览器无法保存进度，请用「使用指南」里的导出功能备份。')}
+  try{
+    const raw=JSON.stringify(state);
+    if(!Edition.web&&!Desktop.canWrite(raw))return;
+    localStorage.setItem(KEY,raw);
+    if(!Edition.web)Desktop.saved(raw);
+    Pair.changed();
+  }catch{if(!Edition.web)Desktop.unsaved();toast('浏览器无法保存进度，请用「使用指南」里的导出功能备份。')}
 }
 function begin(){
   now=today();
@@ -47,7 +53,9 @@ function begin(){
   setupSkills();resetLocal();
   day().visited??=[day().unit];
   page=[...steps,'retell','talk','score'].includes(day().screen)?day().screen:'listen';
-  select(day().active||tasks()[0]);save();
+  select(day().active||tasks()[0]);
+  if(!Edition.web&&page==='score')Tutor.restorePrompt();
+  save();
 }
 function select(id){
   Media.stop(true);
@@ -72,6 +80,7 @@ function streak(){
 const weekNo=()=>Math.min(4,Math.max(1,Math.floor((M.dayNo(now)-M.dayNo(state.start))/7)+1));
 const navs=steps.map((k,i)=>[k,modes4[i][1],modes4[i][0]]);
 function header(){
+  if(!Edition.web){$('#top').innerHTML=Desktop.navigation();return}
   $('#top').innerHTML=`<div class="wrap navrow">
   <button class="brand" data-act="nav" data-id="listen">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
   <nav>${navs.map(([id,icon,name])=>button('nav',icon,name,activeSkill()===id?'active':'',`data-id="${id}" ${activeSkill()===id?'aria-current="page"':''}`)).join('')}</nav>
@@ -83,7 +92,9 @@ function title(text,aside='',sub=''){
 function render(scroll=false){
   Portal.warm();
   header();
-  $('#main').innerHTML=`<div class="wrap">${({listen,today:home,library,talk,plan,read:reader,write:writer,retell,score:Tutor.speaker})[page]()}</div>`;
+  const view=({listen,today:home,library,talk,plan,read:reader,write:writer,retell,score:Tutor.speaker,desk:Desktop?.dashboard})[page];
+  $('#main').innerHTML=`<div class="wrap">${view()}</div>`;
+  if(!Edition.web)Desktop.painted();
   if(scroll)window.scrollTo(0,0);Media.paint();StoryPlayer.paint();tick();
 }
 function go(next){
@@ -550,6 +561,7 @@ document.addEventListener('change',async ev=>{
 });
 function seek(wave,p){Media.seek(curr(),state.rate,isLoop,Math.min(1,Math.max(0,p)))}
 document.addEventListener('keydown',ev=>{
+  if(!Edition.web&&Desktop.key(ev))return;
   if(ev.target.id==='error-input'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$('[data-act="check-error"]').click();return}
   if(ev.target.id==='dictate'&&ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('[data-act="check-dict"]').click();return}
   if(ev.target.matches('.wave')&&['ArrowRight','ArrowLeft'].includes(ev.key)){
@@ -567,6 +579,7 @@ document.addEventListener('click',async ev=>{
   const {act,id,key,slot,index}=b.dataset, i=+slot, c=curr();
   if(act!=='record'&&act!=='close'&&Media.busy())return;
   try{
+    if(!Edition.web&&act.startsWith('desk-')){await Desktop.action(b);return}
     switch(act){
       case 'pocket-word':if(Edition.web)Pocket.chooseWord(b);break;
       case 'pocket-phone':if(Edition.web)Pocket.chooseSound(b);break;
@@ -688,7 +701,7 @@ document.addEventListener('click',async ev=>{
   }catch(e){fail(e)}
 });
 Portal.start();
-begin();render();
+begin();if(Edition.web)render();else Desktop.start();
 Media.init().then(()=>{if(page==='today'&&!dlg.open&&!Media.busy()){$('.shadow').outerHTML=shadow(curr());Media.paint()}else if(page==='score'&&!dlg.open&&!Media.busy()){Tutor.refreshVoice()}else refreshRecorders()});
 Pair.start();
 setInterval(tick,250);
