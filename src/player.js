@@ -1,6 +1,13 @@
 /* Use a single local MP3 per story. A bounded region replays one turn exactly. */
 const StoryPlayer=(()=>{
-  let a=null, track, active=-1, range=-1, loop=false, timer, until, start, run=0;
+  let a=null, track, active=-1, range=-1, loop=false, timer, frame, until, start, run=0,advance;
+  document.addEventListener('visibilitychange',()=>{
+    if(!advance||!a||a.paused)return;
+    clearTimeout(timer);
+    if(frame!=null)cancelAnimationFrame(frame);
+    frame=null;
+    advance();
+  });
   function paint(){
     const live=a&&!a.paused;
     const used=a?Math.max(0,a.currentTime-start):0;
@@ -15,18 +22,28 @@ const StoryPlayer=(()=>{
         b.setAttribute('aria-label',label);b.title=label;
       }
     });
-    document.querySelectorAll('.segment').forEach((el,i)=>el.classList.toggle('playing',!!live&&index===i));
+    document.querySelectorAll('.segment').forEach((el,i)=>{
+      const hot=!!live&&index===i;
+      if(el.classList.contains('playing')!==hot)el.classList.toggle('playing',hot);
+    });
     const r=document.querySelector('#story-seek');
     if(r&&a&&range===+r.dataset.index){
       const progress=Math.max(0,Math.min(1,used/span));
-      r.value=String(Math.floor(progress*1000));
-      document.querySelector('#story-current').textContent=fmt(Math.floor(used));
+      const val=String(Math.floor(progress*1000));
+      if(r.value!==val)r.value=val;
+      const time=document.querySelector('#story-current'),stamp=fmt(Math.floor(used));
+      if(time.textContent!==stamp)time.textContent=stamp;
       const bars=document.querySelectorAll('.track-bars i');
-      bars.forEach((el,i)=>el.classList.toggle('played',i/bars.length<progress));
+      const passed=Math.ceil(bars.length*progress),prev=+r.dataset.passed||0;
+      if(prev!==passed){
+        for(let i=Math.min(prev,passed);i<Math.max(prev,passed);i++)bars[i]?.classList.toggle('played',i<passed);
+        r.dataset.passed=String(passed);
+      }
     }
   }
   function pause(reset=false){
-    ++run;clearInterval(timer);
+    ++run;clearTimeout(timer);advance=null;
+    if(frame!=null){cancelAnimationFrame(frame);frame=null}
     if(a)a.pause();
     if(reset){a=null;active=-1;range=-1}
     paint();
@@ -64,14 +81,16 @@ const StoryPlayer=(()=>{
     try{
       await src.play();
       if(run!==uid)return;
-      timer=setInterval(()=>{
+      advance=()=>{
+        if(run!==uid||a!==src)return;
         if(src.currentTime>=until){
           if(loop){src.currentTime=start}
           else {pause();return}
         }
-        paint();
-      },45);
-      paint();
+        if(document.hidden)timer=setTimeout(advance,40);
+        else{paint();frame=requestAnimationFrame(advance)}
+      };
+      advance();
     }catch(e){if(uid===run){pause();toast('播放未能开始，请再点一次播放。')}}
   }
   async function seek(n,fraction){
@@ -96,5 +115,5 @@ const StoryPlayer=(()=>{
       ${ib('story-loop','loop','循环当前音频','aria-pressed="'+loop+'"','loop mini')}
     </div>`;
   }
-  return {pause,play,paint,seek,speed,toggle,player};
+  return {pause,play,paint,seek,speed,toggle,player,running:()=>!!a&&!a.paused};
 })();

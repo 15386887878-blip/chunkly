@@ -1,4 +1,8 @@
 .work/
+语翼英语*.json
+语翼英语-*.webm
+语翼英语-*.m4a
+语翼英语-*.ogg
 .ai/
 *.log
 __pycache__/

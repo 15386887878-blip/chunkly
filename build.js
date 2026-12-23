@@ -29,10 +29,25 @@ function assemble(data){
     return data[key];
   });
 }
-const html=assemble(resources);
+const wing=read('assets/wing.svg');
+const training=read('src/wing.js');
+const chapters=training.slice(training.indexOf('const chapters='),training.indexOf('function tour('));
+if(!chapters.includes('今日安排')||!chapters.includes('四项能力'))throw Error('Desktop guide is incomplete');
+const guideId=require('node:crypto').createHash('sha256').update(chapters).digest('hex').slice(0,12);
+const html=assemble({...resources,
+  ICON:wing,LOGO:base('wing.svg'),STYLE:resources.STYLE+'\n'+read('src/wing.css'),
+  DESKTOP:'const GUIDE_ID='+JSON.stringify(guideId)+', ALMANAC='+read('assets/calendar.json')+';\n'+read('src/scene.js')+'\n'+training+'\n'+resources.DESKTOP
+}).replace('<header id="top">','<section id="wing-cover" aria-label="欢迎页" hidden></section><header id="top">')
+  .replace('拾句 Chunkly · 英语听说读写','语翼英语 · LingoWing')
+  .replaceAll('启动拾句AI.cmd','启动语翼英语.cmd').replaceAll('拾句 AI','语翼英语').replaceAll('拾句','语翼英语')
+  .replace('手机扫码，打开语翼英语','手机扫码，打开拾句随身版')
+  .replace('用手机系统相机扫码，打开语翼英语','用手机系统相机扫码，打开拾句随身版')
+  .replace('语翼英语应用二维码','拾句随身版二维码')
+  .replace('一起用语翼英语练习英语听说读写','一起用拾句随身版练习英语听说读写')
+  .replace('title:Edition.title,text:','title:"拾句随身版",text:');
 fs.writeFileSync(path.join(__dirname,'index.html'),html);
 // ICO may contain a PNG image verbatim. Reuse the app's 192 px artwork.
-const tile=read('docs/icon-192.png',null),ico=Buffer.alloc(22);
+const tile=read('assets/wing.png',null),ico=Buffer.alloc(22);
 ico.writeUInt16LE(1,2);ico.writeUInt16LE(1,4);ico[6]=ico[7]=192;
 ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(tile.length,14);ico.writeUInt32LE(22,18);
 fs.writeFileSync(path.join(__dirname,'assets/chunkly.ico'),Buffer.concat([ico,tile]));

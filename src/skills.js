@@ -21,12 +21,14 @@ function setupSkills(){
   day().work??=[];
 }
 function complete(skill){
+  if(!Edition.web)Wing.completed(skill);
   progress()[skill]=now;
   if(!day().work.includes(skill))day().work.push(skill);
   save();
 }
-function hasActivity(d){return !!(d?.done.length||d?.work?.length||d?.reviewed?.length)}
+function hasActivity(d){return !!((!Edition.web&&d?.wingDone?.length)||d?.done.length||d?.work?.length||d?.reviewed?.length)}
 function switchLesson(id){
+  if(!Edition.web)Wing.setSource('course');
   const s=stories[id];
   if(!s)return;
   finishReading();StoryPlayer.pause(true);resetLocal();
@@ -199,6 +201,7 @@ function checkError(id){
       <div class="edits" lang="en">${paintDiff(diff)}</div><p>绿色是漏写的词，删除线表示多写。修改时会收起提示。</p></div>`;
     el.focus();return;
   }
+  if(!Edition.web){Wing.check('mistakes');Wing.earn(0,10)}
   delete state.learn.errors[id];save();render();
   const next=errorsList()[0];
   modal('听写正确',`<div class="example" lang="en">${esc(v.en)} ${say(v.en,'mini')}</div><p>${esc(v.zh)}　${esc(c.note)}</p>
@@ -409,10 +412,11 @@ function retell(){
     </div></div>${sideBar()}</div>`;
 }
 function skillTick(){
-  if(readStart&&$('#r-clock'))$('#r-clock').textContent=readingClock();
+  const clock=readStart&&$('#r-clock');
+  if(clock&&clock.textContent!==readingClock())clock.textContent=readingClock();
   if(oralTimer.end){
     oralTimer.left=Math.max(0,Math.ceil((oralTimer.end-Date.now())/1000));
-    if($('#oral-clock'))$('#oral-clock').textContent=fmt(oralTimer.left);
+    const oral=$('#oral-clock');if(oral&&oral.textContent!==fmt(oralTimer.left))oral.textContent=fmt(oralTimer.left);
     if(!oralTimer.left){
       oralTimer.end=0;toast('本轮时间到，讲完最后一句再继续。');
       if($('[data-act="start-round"]'))$('[data-act="start-round"]').innerHTML=ico('play',18)+'重新计时';

@@ -5,7 +5,7 @@ $server = (Resolve-Path -LiteralPath (Join-Path $root 'ai\server.py')).Path
 $icon = (Resolve-Path -LiteralPath (Join-Path $root 'assets\chunkly.ico')).Path
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 if (-not $desktop -or -not $python) { throw 'Windows desktop or pythonw.exe is unavailable.' }
-$label = ([char]0x62fe).ToString() + [char]0x53e5 + ' AI'
+$label = ([char]0x8bed).ToString() + [char]0x7ffc + [char]0x82f1 + [char]0x8bed
 $file = Join-Path $desktop ($label + '.lnk')
 $shell = New-Object -ComObject WScript.Shell
 $link = $shell.CreateShortcut($file)
@@ -15,7 +15,7 @@ if ((Test-Path -LiteralPath $file) -and ($link.TargetPath -ne $python -or $link.
 }
 $link.TargetPath = $python
 $link.Arguments = $arguments
-$link.Description = 'Chunkly Desktop'
+$link.Description = 'LingoWing Desktop'
 $link.WorkingDirectory = $root
 $link.IconLocation = $icon + ',0'
 $link.Save()

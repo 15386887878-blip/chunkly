@@ -54,7 +54,8 @@ const Media = (() => {
     const current=segment && playing===segment;
     document.querySelectorAll('[data-act="clip"]').forEach(b=>{
       const running=current||b.dataset.id===speakingId;
-      b.innerHTML=ico(running?'pause':'play',23);
+      if(b.dataset.live===String(running))return;
+      b.dataset.live=String(running);b.innerHTML=ico(running?'pause':'play',23);
       b.title=running?'暂停':'播放示范';
       b.setAttribute('aria-label',b.title);
     });
@@ -249,5 +250,5 @@ const Media = (() => {
     const url=URL.createObjectURL(blob);
     try{await once(url,rate,control)}finally{URL.revokeObjectURL(url)}
   }
-  return {init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample,isRecording:()=>!!(rec||loading)};
+  return {isPlaying:()=>!!(playing||speechDone||series),init,store,files,urls,stop,paint,say,playList,clip,seek,speed,repeat,busy,record,finish,replay,decode,trim,playSample,isRecording:()=>!!(rec||loading)};
 })();

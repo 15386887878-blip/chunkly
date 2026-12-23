@@ -90,10 +90,12 @@ function title(text,aside='',sub=''){
   return `<div class="page-title"><div class="title-line"><h1>${text}</h1>${sub?'<span>'+sub+'</span>':''}</div>${aside}</div>`;
 }
 function render(scroll=false){
+  if(!Edition.web)Wing.release();
   Portal.warm();
   header();
   const view=({listen,today:home,library,talk,plan,read:reader,write:writer,retell,score:Tutor.speaker,desk:Desktop?.dashboard})[page];
-  $('#main').innerHTML=`<div class="wrap">${view()}</div>`;
+  const audioPage=!Edition.web&&page==='listen';
+  $('#main').innerHTML=`<div class="wrap">${audioPage?Wing.tabs():''}${audioPage&&Wing.external()?Wing.audio():view()}</div>`;
   if(!Edition.web)Desktop.painted();
   if(scroll)window.scrollTo(0,0);Media.paint();StoryPlayer.paint();tick();
 }
@@ -312,7 +314,7 @@ function modal(name,html,cls=''){
   dlg.scrollTop=0;
 }
 function close(){dlg.close()}
-dlg.addEventListener('close',()=>{if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;clipBuffer=null;dlg.innerHTML=''});
+dlg.addEventListener('close',()=>{if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;clipBuffer=null;if(!dlg.open)dlg.innerHTML=''});
 function field(label,key,val='',placeholder='',other='required',type='text'){
   return `<label class="field">${esc(label)}<input type="${type}" name="${key}" value="${esc(val)}" placeholder="${esc(placeholder)}" maxlength="180" ${other}></label>`;
 }
@@ -462,11 +464,16 @@ function toggleTime(clock){
   else {clock.left=clock.left||clock.total;clock.end=Date.now()+clock.left*1000}
 }
 function tick(){
+  if(!readStart&&!oralTimer.end&&!countdown.end&&!talkClock.end)return;
   skillTick();
   const t=updateTime(countdown),s=updateTime(talkClock);
   const timer=$('.timer');
-  if(timer&&(countdown.end||t))timer.innerHTML=ico('timer',18)+(t?'再来 1 分钟':fmt(countdown.left)+' 暂停');
-  if($('#talk-clock'))$('#talk-clock').textContent=fmt(talkClock.left);
+  if(timer&&(countdown.end||t)&&timer.dataset.seconds!==String(countdown.left)){
+    timer.dataset.seconds=String(countdown.left);
+    timer.innerHTML=ico('timer',18)+(t?'再来 1 分钟':fmt(countdown.left)+' 暂停');
+  }
+  const talk=$('#talk-clock');if(talk&&talk.textContent!==fmt(talkClock.left))talk.textContent=fmt(talkClock.left);
+  if(s&&!Edition.web){Wing.check('talk');save()}
   if(s&&page==='talk')$('[data-act="start-talk"]').innerHTML=ico('play',17)+'重新计时';
 }
 function saveTalk(){
@@ -482,6 +489,7 @@ function backup(data=state,label='备份'){
   setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 function validate(v){
+  if(!Edition.web&&!Wing.valid(v?.wing))return false;
   const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
   const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(M.dayNo(s));
   if(!record(v)||v.version!==1||!date(v.start)||!Array.isArray(v.own)||!v.own.every(c=>M.valid(c)&&/^u\d+$/.test(c.id)))return false;
@@ -491,7 +499,7 @@ function validate(v){
   const phrase=p=>record(p)&&typeof p.word==='string'&&typeof p.cn==='string';
   const sentence=p=>record(p)&&typeof p.en==='string'&&typeof p.zh==='string';
   return Coach.verify(v.learn)&&Object.keys(v.learn?.cards||{}).every(known)&&validList(v.favorites)&&[.6,.8,1,1.2].includes(v.rate)&&record(v.days)&&record(v.talk)&&record(v.entries)
-    && Object.entries(v.days).every(([k,d])=>date(k)&&known(d.active)&&validList(d.queue)&&d.queue.length===3&&validList(d.done)&&record(d.practice)
+    && Object.entries(v.days).every(([k,d])=>date(k)&&(Edition.web||Wing.validDay(d))&&known(d.active)&&validList(d.queue)&&d.queue.length===3&&validList(d.done)&&record(d.practice)
       &&(d.unit===undefined||Number.isInteger(d.unit)&&!!stories[d.unit])&&(d.work===undefined||Array.isArray(d.work)&&d.work.every(w=>steps.includes(w)))&&(d.reviewed===undefined||validList(d.reviewed))
       &&(d.visited===undefined||Array.isArray(d.visited)&&d.visited.every(n=>Number.isInteger(n)&&!!stories[n]))
       && Object.entries(d.practice).every(([id,a])=>known(id)&&Array.isArray(a)&&a.length===[...bank,...v.own].find(c=>c.id===id).slots.length&&a.every(phrase)))
@@ -561,6 +569,7 @@ document.addEventListener('change',async ev=>{
 });
 function seek(wave,p){Media.seek(curr(),state.rate,isLoop,Math.min(1,Math.max(0,p)))}
 document.addEventListener('keydown',ev=>{
+  if(!Edition.web&&Wing.intercept(ev))return;
   if(!Edition.web&&Desktop.key(ev))return;
   if(ev.target.id==='error-input'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$('[data-act="check-error"]').click();return}
   if(ev.target.id==='dictate'&&ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();$('[data-act="check-dict"]').click();return}
@@ -580,6 +589,7 @@ document.addEventListener('click',async ev=>{
   if(act!=='record'&&act!=='close'&&Media.busy())return;
   try{
     if(!Edition.web&&act.startsWith('desk-')){await Desktop.action(b);return}
+    if(!Edition.web&&act.startsWith('wing-')){Wing.actions(b);return}
     switch(act){
       case 'pocket-word':if(Edition.web)Pocket.chooseWord(b);break;
       case 'pocket-phone':if(Edition.web)Pocket.chooseSound(b);break;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+<defs><linearGradient id="skyWing" x2=".78" y2="1"><stop stop-color="#6586ff"/><stop offset="1" stop-color="#2447c6"/></linearGradient></defs>
+<rect x="2" y="2" width="124" height="124" rx="36" fill="url(#skyWing)"/>
+<path d="M15 72C42 79 51 90 73 66Q72 98 34 100L23 108 26 95Z" fill="#65e5d7"/>
+<path d="M107 38l13 5-13 8z" fill="#ffcf61"/>
+<path d="M20 86C48 89 61 77 68 47C76 16 108 24 108 46C107 62 95 83 77 91Q47 105 20 86Z" fill="white"/>
+<circle cx="95" cy="41" r="4.6" fill="#223883"/>
+<path d="M74 75Q33 83 15 24C43 27 72 43 74 75Z" fill="#a8faf1"/>
+<path d="M75 74Q40 81 23 47Q54 49 75 74Z" fill="#ffffff"/>
+</svg>

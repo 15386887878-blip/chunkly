@@ -17,9 +17,10 @@ const Desktop=(()=>{
   }
   function navigation(){
     return `${stale?button('desk-conflict','redo','当前窗口已暂停保存 · 查看解决方法','dc-warning'):''}<div class="dc-rail">
-      <button type="button" class="brand" data-act="nav" data-id="desk" aria-label="拾句学习首页">${$('#logo').innerHTML}<strong>拾句</strong><b>Chunkly</b></button>
+      <button type="button" class="brand" data-act="nav" data-id="desk" aria-label="拾句学习首页">${$('#logo').innerHTML}<strong>语翼</strong><b>英语</b></button>
       <div class="dc-sections">
         ${navItem('nav','desk','学习首页','desk',page==='desk')}
+        ${navItem('wing-stats','target','四项能力')}
         <div class="dc-label">专项练习</div>
         ${steps.map((k,i)=>navItem('nav',modes4[i][1],modes4[i][0],k,k===activeSkill())).join('')}
         <div class="dc-label">学习资料</div>
@@ -33,14 +34,15 @@ const Desktop=(()=>{
         ${button('desk-ai','',status(),'dc-state','title="本机 AI 运行状态"')}
         ${navItem('desk-backup','save','进度与备份')}
         ${navItem('desk-settings','help','工具与设置')}
+        ${navItem('wing-feedback','bubble','意见箱')}
       </div></div>
-      <div class="dc-compact"><button data-act="nav" data-id="desk" class="brand">${$('#logo').innerHTML}<strong>拾句</strong></button>
+      <div class="dc-compact"><button data-act="nav" data-id="desk" class="brand">${$('#logo').innerHTML}<strong>语翼</strong></button>
       <div>${steps.map((k,i)=>button('nav',modes4[i][1],'<span>'+modes4[i][0].slice(0,2)+'</span>',k===activeSkill()?'here':'',dataId(k)+' aria-label="'+modes4[i][0]+'"')).join('')}</div>
       <div class="dc-utilities">${button('desk-ai','',status(),'dc-state','title="本机 AI 运行状态"')}${ib('desk-settings','list','工具与设置')}</div></div>`;
   }
   function heading(){
     return title(skill()?.[0]||'本课练习',`<div class="dc-actions">${button('catalog','list','课程目录','link') }${button('new','add','收录语块','secondary')}</div>`,
-      '第 '+no(unit().id)+' 课 · '+unit().title);
+      page==='listen'&&Wing.external()?'独立听力练习 · 单独记录':'第 '+no(unit().id)+' 课 · '+unit().title);
   }
   function hint(i,p=progress(),s=unit()){
     const count=focusIds(s).filter((n,j)=>p.attempts[j]&&Coach.compare(p.dict[j],s.lines[n].en).correct).length;
@@ -107,7 +109,7 @@ const Desktop=(()=>{
         <div class="dc-main-text">
           ${button('catalog','books','第 '+no(s.id)+' 课 '+ico('down',14),'lesson-select')}<small>${n===4?'已完成':'已完成 '+n+' / 4 项'}</small>
           <h2>${esc(s.title)}</h2><p lang="en">${esc(s.name)}</p>
-          <div class="dc-actions">${target?button('nav','play',(again?'继续':'开始')+({score:'发音评分',talk:'自由独白',retell:'限时复述'}[target]||modes4[work][0]),'primary',dataId(target)):
+          <div class="dc-actions">${target?button(target==='listen'?'wing-go':'nav','play',(again?'继续':'开始')+({score:'发音评分',talk:'自由独白',retell:'限时复述'}[target]||modes4[work][0]),'primary',dataId(target)):
             button('next-unit','next',s.id===29?'浏览课程':'学习下一课','primary')}
             ${button('catalog','','换一课 '+ico('right',14),'link')}</div>
         </div>
@@ -120,6 +122,7 @@ const Desktop=(()=>{
       return button('nav','',`<div><i>${ico(icon,21)}</i><small>${done?'已完成':minutes+' 分钟'}</small></div><b>${label}${ico('right',16)}</b><span>${task} · ${desc}</span>
         <div class="dc-bar">${Array.from({length:max},(_,j)=>`<em class="${done||j<got?'fill':''}"></em>`).join('')}</div>`,'card dc-path path'+i,dataId(k));
     }).join('')}</div>
+    ${Wing.panel()}
     <div class="dc-lower">
       <article class="card dc-practice" id="dc-practice">${phrase()}</article>
       <article class="card dc-follow"><div class="flex"><h2>回顾与巩固</h2>${button('desk-drills','','全部练习 '+ico('right',14),'link')}</div>
@@ -181,6 +184,12 @@ const Desktop=(()=>{
   function aiModal(){modal('本机 AI',`<div class="guide" id="dc-ai-info">${aiInfo()}</div>`);void probe()}
   function settings(){
     modal('工具与设置',`<div class="dc-options">
+      ${follow('wing-profile','pen','学习档案','调整起点和目标')}
+      ${follow('wing-plan','list','每日任务','安排顺序')}
+      ${follow('wing-stats','target','四项能力','经验与复习')}
+      ${follow('wing-tour','book','新手指引','第 '+Wing.guideVersion+' 版')}
+      ${follow('wing-theme','sun','动画与节日','待机与预览')}
+      ${follow('wing-feedback','bubble','GitHub 意见箱','预览后发布')}
       ${follow('desk-ai','target','本机 AI',online?'检查模型':'检测服务')}
       ${follow('desk-backup','save','进度与备份','保存与恢复')}
       ${follow('catalog','list','课程目录','30 课')}
@@ -275,7 +284,7 @@ const Desktop=(()=>{
     state=doc;begin();close();go('desk');toast('已恢复，恢复前的进度也已保存。');
   }
   function start(){
-    document.title='拾句 AI · 英语听说读写';
+    document.title='语翼英语 · LingoWing '+Wing.guideVersion;
     try{lastRaw=localStorage.getItem(KEY)}catch{unavailable=true}
     started=true;page='desk';render();
     if(recovered||unavailable){
@@ -286,7 +295,7 @@ const Desktop=(()=>{
       if(!online)return;
       try{
         const items=await fetchBackups();
-        const hasWork=state.favorites.length||state.own.length||Object.values(state.days).some(hasActivity)||
+        const hasWork=state.wing?.since||state.wing?.plan||state.wing?.notes||state.favorites.length||state.own.length||Object.values(state.days).some(hasActivity)||
           Object.keys(state.entries).length||Object.keys(state.talk).length||
           Object.values(state.learn.units).some(p=>p.draft||p.plan||p.memo||p.answers.some(a=>a!=null)||p.dict.some(Boolean)||p.rounds.some(Boolean)||p.readMs);
         if(hasWork&&!unavailable&&!skip()&&!stale){dirty=true;queue()}
@@ -296,6 +305,7 @@ const Desktop=(()=>{
     });
     window.addEventListener('focus',()=>{if(Date.now()-lastProbe>30000)void probe()});
     window.addEventListener('storage',e=>{if((e.key===KEY||e.key===null)&&e.newValue!==lastRaw&&!stale)blocked()});
+    Wing.startup();
     const layout=window.matchMedia('(min-width: 1120px)');
     layout.addEventListener?.('change',()=>placeFeedback(layout.matches));
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&online&&dirty)void snapshot(false)});
@@ -311,6 +321,7 @@ const Desktop=(()=>{
   function painted(){
     if(!started)return;
     document.body.dataset.page=page;
+    Wing.ready();
     if(page==='desk')paintStatus();
     if(page==='write'&&$('#composition')){
       $('#composition').setAttribute('aria-keyshortcuts','Control+Enter');
@@ -389,11 +400,11 @@ const Desktop=(()=>{
     const norm=t=>t.trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
     const ok=norm(el.value)===norm(item.answer);
     if(!ok){out.innerHTML=`<p>和参考写法有差异，再检查一下大小写、搭配和词形。</p><p>${esc(x.why)}</p><details><summary>查看参考写法</summary><p lang="en">${esc(item.answer)}</p></details>`;el.focus();return}
-    x.practiced=true;save();
+    x.practiced=true;Wing.check('repair');Wing.earn(3,10);save();
     const sentence=(item.before+' '+item.answer+' '+item.after).trim().replace(/\s+([,!?;.])/g,'$1').replace(/\s+/g,' ');
     out.innerHTML=`<div class="inline-good">${ico('check',16)}这次写对了。</div><p>${esc(x.why)}</p>
       <p lang="en">${esc(sentence)} ${say(sentence,'mini')}</p>${button('desk-drills','next','回到纠错练习','link blue')}`;
-    header();
+    if(page==='desk')render();else header();
   }
   function editingTools(a){
     return `<div class="dc-proof"><b>原稿定位</b><p lang="en">${a.issues.reduce((html,x,i)=>{
@@ -467,6 +478,7 @@ const Desktop=(()=>{
         Tutor.action({dataset:{act:'ai-try',id:'variant'}});break;
       }
       case 'desk-dictate':{
+        Wing.setSource('course');
         const p=progress();p.step=1;p.track=i;go('listen');
         StoryPlayer.play(focusIds(unit())[i],true);$('#dictate').focus();break;
       }
